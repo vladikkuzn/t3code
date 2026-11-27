@@ -1,0 +1,19 @@
+apps/server/src/provider/agentContextBudget.json
+  s_d93b42244fc2df::t_9cafc2c8ea7000 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9d9d8c8ce8e4a8c31eb180b0148633f383b77231",
+  "prompts": {},
+  "sessions": {
+    "s_d93b42244fc2df": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21ade-4a1a-70c2-bc49-302eccaf0db0",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
