@@ -1,0 +1,54 @@
+apps/mobile/src/i18n/translations/de.json
+  h_e4bdc46d73e6f7 5716-5718
+apps/mobile/src/i18n/translations/en.json
+  h_e4bdc46d73e6f7 5718-5720
+apps/mobile/src/i18n/translations/es.json
+  h_e4bdc46d73e6f7 5710-5712
+apps/mobile/src/i18n/translations/fr.json
+  h_e4bdc46d73e6f7 5710-5712
+apps/mobile/src/i18n/translations/ja.json
+  h_e4bdc46d73e6f7 5687-5689
+apps/mobile/src/i18n/translations/ko.json
+  h_e4bdc46d73e6f7 5694-5696
+apps/mobile/src/i18n/translations/pt-BR.json
+  h_e4bdc46d73e6f7 5710-5712
+apps/mobile/src/i18n/translations/ru.json
+  h_e4bdc46d73e6f7 5790-5792
+apps/mobile/src/i18n/translations/sv.json
+  h_e4bdc46d73e6f7 5716-5718
+apps/mobile/src/i18n/translations/zh.json
+  h_e4bdc46d73e6f7 5697-5699
+apps/web/src/i18n/translations/de.json
+  h_e4bdc46d73e6f7 13026-13028
+apps/web/src/i18n/translations/en.json
+  h_e4bdc46d73e6f7 13034-13036
+apps/web/src/i18n/translations/es.json
+  h_e4bdc46d73e6f7 13021-13023
+apps/web/src/i18n/translations/fr.json
+  h_e4bdc46d73e6f7 13026-13028
+apps/web/src/i18n/translations/ja.json
+  h_e4bdc46d73e6f7 12962-12964
+apps/web/src/i18n/translations/ko.json
+  h_e4bdc46d73e6f7 12959-12961
+apps/web/src/i18n/translations/pt-BR.json
+  h_e4bdc46d73e6f7 13026-13028
+apps/web/src/i18n/translations/ru.json
+  h_e4bdc46d73e6f7 13025-13027
+apps/web/src/i18n/translations/sv.json
+  h_e4bdc46d73e6f7 13033-13035
+apps/web/src/i18n/translations/zh.json
+  h_e4bdc46d73e6f7 13040-13042
+packages/shared/src/usageLimitsCopy.ts
+  h_e4bdc46d73e6f7 40-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "a8d8c589c0068699bd9da4b49d09bca36de04f93",
+  "prompts": {},
+  "humans": {
+    "h_e4bdc46d73e6f7": {
+      "author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}

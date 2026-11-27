@@ -1,0 +1,19 @@
+docs/user/usage.md
+  s_6a9041a2af01c9::t_6def6975143581 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0519c8d56207b380aa768c18e184d57a2f00b26f",
+  "prompts": {},
+  "sessions": {
+    "s_6a9041a2af01c9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21ac3-c8e2-7ba3-9723-3d4611c57faa",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
