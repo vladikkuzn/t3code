@@ -1,0 +1,21 @@
+apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts
+  s_d4b5168a39ca13::t_d96725cf7b95cd 1230-1232
+  s_d4b5168a39ca13::t_794c21099698a1 3,33-34,47-49,57,1220-1229,1233-1241,1243-1289,1291-1296,1298-1302,1304-1319,1321-1324,1328-1331,1333-1335,1337-1341,1344-1346
+  s_d4b5168a39ca13::t_fe52056ed06d7d 1242,1290,1297,1303,1320,1325-1327,1332,1336,1342-1343,1347-1348
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "567a54ab98131017ed0f0f8d9d88afecbe81a8a3",
+  "prompts": {},
+  "sessions": {
+    "s_d4b5168a39ca13": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c54f-cebd-7c02-b2df-2789f4e1e89a",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}

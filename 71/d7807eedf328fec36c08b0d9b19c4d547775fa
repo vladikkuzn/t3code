@@ -1,0 +1,81 @@
+apps/server/src/persistence/OrchestrationCommandReceipts.ts
+  s_7095c1141bd0dd::t_1c2a205ddbaf58 25,69-70,80-81,91-92,109-110,133-134,144-145
+apps/server/src/orchestration-v2/FoundationPersistence.test.ts
+  s_7095c1141bd0dd::t_2793798b04193d 1771-1774,1780-1795
+  s_7095c1141bd0dd::t_51358a410ebbfe 1775-1779
+apps/server/src/orchestration-v2/CommandReceiptStore.ts
+  s_7095c1141bd0dd::t_51358a410ebbfe 129
+  s_7095c1141bd0dd::t_1c2a205ddbaf58 51,112
+apps/server/src/persistence/Migrations/120_CommandReceiptResultMetadata.ts
+  s_7095c1141bd0dd::t_1c2a205ddbaf58 1-7
+apps/server/src/orchestration-v2/EventSink.ts
+  s_7095c1141bd0dd::t_51358a410ebbfe 268-272,869-895
+  s_7095c1141bd0dd::t_83757e888c4eff 904
+  s_7095c1141bd0dd::t_2480e4bf78eab8 273
+apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts
+  s_7095c1141bd0dd::t_48dfa0d615b8f9 1291-1299
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "71d7807eedf328fec36c08b0d9b19c4d547775fa",
+  "prompts": {},
+  "sessions": {
+    "s_08c5811dda5e3e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-ea34f4bd-ebae-49ec-92dc-e3a6d7a901e7",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_36ec4ab7d5c8af": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-a303806a-4156-44e7-99e6-a83e385fe7da",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_539a7b61d76906": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-371cf741-f799-4724-b310-ca62ea9b34fd",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_7095c1141bd0dd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c523-068f-7263-a770-cce37d61723d",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_71b6ae8f5a108d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f615-616e-7560-8907-0e3bb06a7c51",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_da499a9167deba": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-48187b19-2b74-437c-967d-36ff97e79992",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_f03280e5f38d78": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-5112b5c0-a1ea-487a-9b83-d47d97529c73",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
