@@ -1,0 +1,67 @@
+apps/mobile/src/i18n/translations/de.json
+  s_6a9041a2af01c9::t_a09d09a07a8f62 5716-5726
+apps/mobile/src/i18n/translations/en.json
+  s_6a9041a2af01c9::t_48c35e947c4897 5718-5728
+apps/mobile/src/i18n/translations/es.json
+  s_6a9041a2af01c9::t_225df1dffebbe8 5710-5720
+apps/mobile/src/i18n/translations/fr.json
+  s_6a9041a2af01c9::t_ad6e1cfbf3d656 5710-5720
+apps/mobile/src/i18n/translations/ja.json
+  s_6a9041a2af01c9::t_14379c1bb16536 5687-5697
+apps/mobile/src/i18n/translations/ko.json
+  s_6a9041a2af01c9::t_bfb9d7921f05bd 5694-5704
+apps/mobile/src/i18n/translations/pt-BR.json
+  s_6a9041a2af01c9::t_2b7c318c14fe8b 5710-5720
+apps/mobile/src/i18n/translations/ru.json
+  s_6a9041a2af01c9::t_2751b92f4bfc42 5790-5800
+apps/mobile/src/i18n/translations/sv.json
+  s_6a9041a2af01c9::t_e6a09264c3ac83 5716-5726
+apps/mobile/src/i18n/translations/zh.json
+  s_6a9041a2af01c9::t_f7c0ef6b362c27 5697-5707
+apps/server/src/mcp/toolkits/orchestrator/tools.ts
+  s_6a9041a2af01c9::t_b742ec58117576 172
+apps/server/src/workflows/WorkflowEngine.ts
+  s_6a9041a2af01c9::t_0c86dbdb1c4d70 38,412
+apps/web/src/components/settings/ScheduledTasksSettings.tsx
+  s_6a9041a2af01c9::t_5d59994f1ddef9 2380-2401
+apps/web/src/components/settings/scheduledTasksSettings.logic.ts
+  s_6a9041a2af01c9::t_05008e0f71b5b9 80-85
+apps/web/src/i18n/translations/de.json
+  s_6a9041a2af01c9::t_5a18b839aa8260 13026-13040
+apps/web/src/i18n/translations/en.json
+  s_6a9041a2af01c9::t_cc04d9078ad57c 13034-13048
+apps/web/src/i18n/translations/es.json
+  s_6a9041a2af01c9::t_4c941c0baaf85e 13021-13035
+apps/web/src/i18n/translations/fr.json
+  s_6a9041a2af01c9::t_7be9d4f008a5f7 13026-13040
+apps/web/src/i18n/translations/ja.json
+  s_6a9041a2af01c9::t_46dc503509c71a 12962-12976
+apps/web/src/i18n/translations/ko.json
+  s_6a9041a2af01c9::t_55206c28f1d52f 12959-12973
+apps/web/src/i18n/translations/pt-BR.json
+  s_6a9041a2af01c9::t_e2f36601358f60 13026-13040
+apps/web/src/i18n/translations/ru.json
+  s_6a9041a2af01c9::t_bc371e73c7c1c7 13025-13039
+apps/web/src/i18n/translations/sv.json
+  s_6a9041a2af01c9::t_de5c322bfe99aa 13033-13047
+apps/web/src/i18n/translations/zh.json
+  s_6a9041a2af01c9::t_38d18a84873b33 13040-13054
+packages/contracts/src/orchestratorMcp.ts
+  s_6a9041a2af01c9::t_78abcb7ca82000 71-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e5df553447d3fc788bf397a0eeb4172902fc4c2e",
+  "prompts": {},
+  "sessions": {
+    "s_6a9041a2af01c9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21ac3-c8e2-7ba3-9723-3d4611c57faa",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
