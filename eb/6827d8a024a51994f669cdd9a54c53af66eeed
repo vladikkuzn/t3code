@@ -1,0 +1,49 @@
+apps/server/src/scheduledTasks/ScheduledTaskService.ts
+  s_2c527ff1ee33f5::t_c0353ec6e1abd0 1024-1032
+apps/server/src/scheduledTasks/ScheduledTaskService.test.ts
+  s_323041bd532435::t_a6b037d5f94bef 209-223,227-244,246-257,259-260,275-276
+apps/web/src/components/settings/ScheduledTasksSettings.tsx
+  s_323041bd532435::t_a6b037d5f94bef 1554-1555,1721-1727,2416,2519-2521
+apps/server/src/scheduledTasks/Schedule.test.ts
+  s_323041bd532435::t_a6b037d5f94bef 152-159
+packages/contracts/src/environment.ts
+  s_323041bd532435::t_a6b037d5f94bef 210-211
+apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx
+  s_323041bd532435::t_a6b037d5f94bef 899,933-943,1540,1635-1636
+apps/server/src/scheduledTasks/Schedule.ts
+  s_323041bd532435::t_a6b037d5f94bef 40-41
+apps/server/src/environment/ServerEnvironment.ts
+  s_323041bd532435::t_a6b037d5f94bef 285
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "eb6827d8a024a51994f669cdd9a54c53af66eeed",
+  "prompts": {},
+  "sessions": {
+    "s_2c527ff1ee33f5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-9d9931fb-001f-48f7-8617-e9f9d1f9dc81",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_323041bd532435": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f650-b7bc-7452-baaa-1decf6251386",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_38eb7487b5d0d4": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-87bd97f3-6994-4b07-9861-a208b5400ec4",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
