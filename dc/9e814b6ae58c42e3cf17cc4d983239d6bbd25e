@@ -10,6 +10,7 @@ apps/server/src/scheduledTasks/Schedule.test.ts
   s_323041bd532435::t_f48b3abe1de33b 4,137-166
 apps/web/src/components/settings/scheduledTasksSettings.logic.ts
   s_323041bd532435::t_f48b3abe1de33b 215
+  s_04ad57fa37266e::t_9285dfe6968564 216,341,348
 apps/server/src/scheduledTasks/Schedule.ts
   s_323041bd532435::t_f48b3abe1de33b 32-54,68-69,174,179-186
 apps/web/src/components/settings/scheduledTasksSettings.logic.test.ts
@@ -25,6 +26,14 @@ apps/web/src/components/settings/ScheduledTasksSettings.tsx
   "base_commit_sha": "dc9e814b6ae58c42e3cf17cc4d983239d6bbd25e",
   "prompts": {},
   "sessions": {
+    "s_04ad57fa37266e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21ac3-f397-74a2-befa-7084fe65f888",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
     "s_323041bd532435": {
       "agent_id": {
         "tool": "codex",
