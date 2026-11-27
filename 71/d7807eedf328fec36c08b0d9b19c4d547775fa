@@ -14,6 +14,8 @@ apps/server/src/orchestration-v2/EventSink.ts
   s_7095c1141bd0dd::t_2480e4bf78eab8 273
 apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts
   s_7095c1141bd0dd::t_48dfa0d615b8f9 1291-1299
+apps/server/src/persistence/Migrations.ts
+  s_61c686ac63508a::t_c2d23af61697c7 133,256
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -42,6 +44,14 @@ apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts
         "tool": "cursor",
         "id": "agent-371cf741-f799-4724-b310-ca62ea9b34fd",
         "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_61c686ac63508a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21ac3-d6d9-78d1-9798-f64646921a3f",
+        "model": "gpt-6.1-terra"
       },
       "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
     },
