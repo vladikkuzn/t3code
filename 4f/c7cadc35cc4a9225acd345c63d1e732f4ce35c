@@ -1,0 +1,14 @@
+apps/server/src/provider/agentContextBudget.json
+  h_e4bdc46d73e6f7 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4fc7cadc35cc4a9225acd345c63d1e732f4ce35c",
+  "prompts": {},
+  "humans": {
+    "h_e4bdc46d73e6f7": {
+      "author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
