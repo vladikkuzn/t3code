@@ -1,0 +1,69 @@
+apps/mobile/src/i18n/translations/de.json
+  s_4485041fe688cf::t_69b14902f1184c 12858-12864
+apps/mobile/src/i18n/translations/en.json
+  s_4485041fe688cf::t_d2716c7250b66f 12613-12619
+apps/mobile/src/i18n/translations/es.json
+  s_38ffd1bcc1e71a::t_e309c382c04de8 12821-12827
+apps/mobile/src/i18n/translations/fr.json
+  s_38ffd1bcc1e71a::t_276854cfbdcd8e 12866-12872
+apps/mobile/src/i18n/translations/ja.json
+  s_4485041fe688cf::t_0b505760a05de4 12099-12105
+apps/mobile/src/i18n/translations/ko.json
+  s_38ffd1bcc1e71a::t_c01405e0f5c5b0 12013-12019
+apps/mobile/src/i18n/translations/pl.json
+  s_4485041fe688cf::t_663484f3f8b2b4 13857-13863
+apps/mobile/src/i18n/translations/pt-BR.json
+  s_38ffd1bcc1e71a::t_7aff3d3342ced4 12813-12819
+apps/mobile/src/i18n/translations/ru.json
+  s_4485041fe688cf::t_dc166c3220f8dc 13625-13631
+apps/mobile/src/i18n/translations/sv.json
+  s_38ffd1bcc1e71a::t_99d00fdaffdd67 12686-12692
+apps/mobile/src/i18n/translations/zh.json
+  s_4485041fe688cf::t_3d7fb4261f98fa 11725-11731
+apps/web/src/i18n/translations/de.json
+  s_38ffd1bcc1e71a::t_b824fc1f430b20 22307-22314
+apps/web/src/i18n/translations/en.json
+  s_38ffd1bcc1e71a::t_164508c12887ac 21949-21956
+apps/web/src/i18n/translations/es.json
+  s_38ffd1bcc1e71a::t_4f9201d954fc94 22239-22246
+apps/web/src/i18n/translations/fr.json
+  s_38ffd1bcc1e71a::t_f68c3665c272f1 22348-22355
+apps/web/src/i18n/translations/ja.json
+  s_38ffd1bcc1e71a::t_3a62f6750724a3 21284-21291
+apps/web/src/i18n/translations/ko.json
+  s_38ffd1bcc1e71a::t_daffcb93b8dac7 21134-21141
+apps/web/src/i18n/translations/pl.json
+  s_38ffd1bcc1e71a::t_0c587b33f8e82d 23847-23854
+apps/web/src/i18n/translations/pt-BR.json
+  s_38ffd1bcc1e71a::t_1272546ae37b3f 22253-22260
+apps/web/src/i18n/translations/ru.json
+  s_38ffd1bcc1e71a::t_688229f6d6e22d 23724-23731
+apps/web/src/i18n/translations/sv.json
+  s_38ffd1bcc1e71a::t_3ad6f8a6bf01c7 22103-22110
+apps/web/src/i18n/translations/zh.json
+  s_38ffd1bcc1e71a::t_6dbb3499e9283e 20756-20763
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "089c080794209b98eefb7dd906432320415ff871",
+  "prompts": {},
+  "sessions": {
+    "s_38ffd1bcc1e71a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23a54-4054-7f62-b543-0d9554b4c7d7",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_4485041fe688cf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23a54-05d9-77f1-9ad6-ccfa5d320193",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
