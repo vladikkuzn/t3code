@@ -1,0 +1,75 @@
+apps/web/src/components/settings/scheduledTasksSettings.logic.ts
+  s_2c527ff1ee33f5::t_b591f7e3c7d480 66,69-70
+  s_4485041fe688cf::t_6bd7a329c228b2 67-68,71-73,139-141,187-202,217-226,343-356,369-371,373-374,384-386
+apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx
+  s_90fbad85c64c9c::t_8284e2178ddeb7 1525-1528
+  s_90fbad85c64c9c::t_19d028ccc69006 1554-1561
+  s_90fbad85c64c9c::t_8121c4ef360af8 1509-1512
+  s_90fbad85c64c9c::t_13febff80613f4 1321-1328
+  s_90fbad85c64c9c::t_a63877dc35ede7 1538-1541
+  s_90fbad85c64c9c::t_2e487fb4eca2b3 458-461,465-466,469-472,474-477,480-482,484-490
+  s_323041bd532435::t_2adacc6c56a0fd 84,143,186-198,456-457,462-464,467-468,473,478-479,483,491-531,876,1254,1319-1320,1329,1500-1508,1513-1524,1529-1537,1542-1553,1562-1565,1579-1580,1597
+  s_4485041fe688cf::t_6bd7a329c228b2 1598-1603
+apps/mobile/src/features/settings/scheduledTaskDraft.test.ts
+  s_323041bd532435::t_2adacc6c56a0fd 11,26,28-67,157-237
+apps/mobile/src/features/settings/scheduledTaskPresentation.ts
+  s_323041bd532435::t_2adacc6c56a0fd 84-96
+apps/mobile/src/features/settings/scheduledTaskDraft.ts
+  s_323041bd532435::t_2adacc6c56a0fd 62-64,81-83,105-106,111-121,123,149-169,223-237,239-240,283-285
+apps/mobile/src/features/settings/scheduled-task-editor-state.test.ts
+  s_323041bd532435::t_2adacc6c56a0fd 127-144
+apps/web/src/components/settings/ScheduledTasksSettings.tsx
+  s_04ad57fa37266e::t_140c9d64d6d28a 199-201,352-384,1647-1648,2338-2341,2344,2370-2448,2485-2486
+apps/server/src/scheduledTasks/Schedule.ts
+  s_4485041fe688cf::t_6bd7a329c228b2 17-52,67-77,82,91-111,114
+apps/server/src/scheduledTasks/Schedule.test.ts
+  s_4485041fe688cf::t_6bd7a329c228b2 7-13,48-160,177-248
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "af768d6e864d6cd9b1351d696b41dfa29a0f518e",
+  "prompts": {},
+  "sessions": {
+    "s_04ad57fa37266e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21ac3-f397-74a2-befa-7084fe65f888",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_2c527ff1ee33f5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-9d9931fb-001f-48f7-8617-e9f9d1f9dc81",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_323041bd532435": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f650-b7bc-7452-baaa-1decf6251386",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_4485041fe688cf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23a54-05d9-77f1-9ad6-ccfa5d320193",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_90fbad85c64c9c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "agent-abd4cb62-4468-40ab-8c6b-7bbca60e26c5",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
