@@ -1,0 +1,33 @@
+apps/server/src/mcp/toolkits/orchestrator/tools.ts
+  s_6a9041a2af01c9::t_b742ec58117576 177
+apps/server/src/workflows/WorkflowEngine.ts
+  s_6a9041a2af01c9::t_0c86dbdb1c4d70 40,428
+apps/web/src/components/settings/scheduledTasksSettings.logic.ts
+  s_6a9041a2af01c9::t_05008e0f71b5b9 82-87
+packages/contracts/src/orchestratorMcp.ts
+  s_6a9041a2af01c9::t_78abcb7ca82000 73-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "480e01171d9c5fb29c7d3f28842319a16641942e",
+  "prompts": {},
+  "sessions": {
+    "s_6a9041a2af01c9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21ac3-c8e2-7ba3-9723-3d4611c57faa",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_d93b42244fc2df": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21ade-4a1a-70c2-bc49-302eccaf0db0",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
