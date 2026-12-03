@@ -1,0 +1,41 @@
+apps/web/src/components/settings/scheduledTasksSettings.logic.ts
+  s_323041bd532435::t_caf0fdd3f6772d 72-89,238-243,245-250,252-257
+apps/web/src/components/settings/ScheduledTasksSettings.tsx
+  s_323041bd532435::t_91aa63a03d48b5 1712-1713
+  s_323041bd532435::t_caf0fdd3f6772d 2381-2383,2388-2392,2417-2419,2435-2437,2453-2457
+apps/server/src/orchestration-v2/Orchestrator.ts
+  s_323041bd532435::t_30429e4c9bc0d9 84,130-132,1754,18663
+  s_323041bd532435::t_e8c54ac053ea61 3618
+  s_323041bd532435::t_cf512c9a1d3d48 244-247
+  s_323041bd532435::t_e357b7bfaf7e89 3413-3443
+  s_323041bd532435::t_0124f47865f726 3619-3624
+apps/mobile/src/features/settings/scheduledTaskPresentation.ts
+  s_323041bd532435::t_caf0fdd3f6772d 86-90,97-100,102-128
+  s_323041bd532435::t_91aa63a03d48b5 96
+apps/server/src/orchestration-v2/ThreadStop.test.ts
+  s_323041bd532435::t_789f8c1679610e 2468,2478,2528,2549,2554,2566-2567
+  s_323041bd532435::t_e6cb5061d04332 2469-2477,2503-2504
+  s_323041bd532435::t_1c5050121b1d6a 2466-2467,2479-2502,2505-2527,2529-2548,2550-2553,2555-2565
+  s_323041bd532435::t_7562ec71fa0b12 2365,2568
+apps/server/src/orchestration-v2/testkit/ProviderReplayHarness.ts
+  s_323041bd532435::t_30429e4c9bc0d9 563
+apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx
+  s_323041bd532435::t_91aa63a03d48b5 1563
+  s_323041bd532435::t_1c5050121b1d6a 143-148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c902d182c71b73d934c58595cdcfe52fa4d0d093",
+  "prompts": {},
+  "sessions": {
+    "s_323041bd532435": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f650-b7bc-7452-baaa-1decf6251386",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
