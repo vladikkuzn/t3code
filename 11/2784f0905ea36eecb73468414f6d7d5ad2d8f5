@@ -1,3 +1,5 @@
+apps/server/src/provider/agentContextBudget.json
+  s_580812f7bff461::t_ea5023090dd5aa 4
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -10,6 +12,14 @@
     }
   },
   "sessions": {
+    "s_580812f7bff461": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a254c1-50b2-7af2-aa7a-164ab2386d26",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
     "s_b9aeaca5385882": {
       "agent_id": {
         "tool": "codex",
