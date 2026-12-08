@@ -1,0 +1,19 @@
+packages/shared/src/usageLimitsCopy.ts
+  s_4f116926843a33::t_70d6e6952e95ed 42-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a39e690059ecebc69fe77b423aa006a8a9e2caf9",
+  "prompts": {},
+  "sessions": {
+    "s_4f116926843a33": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a254a3-5b57-76c1-80de-3ccde8dd4ba6",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
