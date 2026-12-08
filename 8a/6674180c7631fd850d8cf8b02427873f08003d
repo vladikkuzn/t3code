@@ -17,6 +17,8 @@ apps/server/src/scheduledTasks/ScheduledTaskService.test.ts
   s_323041bd532435::t_f48b3abe1de33b 170-253
 apps/web/src/components/settings/ScheduledTasksSettings.tsx
   s_323041bd532435::t_f48b3abe1de33b 2354
+apps/server/src/scheduledTasks/ScheduledTaskService.ts
+  s_7a95a3bf5257cf::t_e40b4d66880fc0 1464-1466
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -45,6 +47,14 @@ apps/web/src/components/settings/ScheduledTasksSettings.tsx
         "tool": "cursor",
         "id": "agent-87bd97f3-6994-4b07-9861-a208b5400ec4",
         "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_7a95a3bf5257cf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a254ae-938a-7911-b832-c7480f68d325",
+        "model": "gpt-6.1-terra"
       },
       "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
     }
