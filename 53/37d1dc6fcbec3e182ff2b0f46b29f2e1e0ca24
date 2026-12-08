@@ -1,0 +1,35 @@
+apps/mobile/src/features/usage/UsageLimitsPooled.tsx
+  s_b82634478c8f3d::t_0ba8ebdf798b6c 675
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5337d1dc6fcbec3e182ff2b0f46b29f2e1e0ca24",
+  "prompts": {},
+  "sessions": {
+    "s_19d7061d5faacf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a21ac3-e1b1-7f20-93c2-502faf860108",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_b82634478c8f3d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f617-26d9-78b0-bfaf-fbb9747d028b",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_c798977cccc3a6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f615-dc19-7f93-b20c-7c2aedc0901e",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+apps/mobile/src/i18n/translations/sv.json
+  s_38ffd1bcc1e71a::t_99d00fdaffdd67 13757
+apps/mobile/src/i18n/translations/ru.json
+  s_4485041fe688cf::t_dc166c3220f8dc 14769
+apps/mobile/src/i18n/translations/es.json
+  s_38ffd1bcc1e71a::t_e309c382c04de8 13907
+apps/mobile/src/i18n/translations/de.json
+  s_4485041fe688cf::t_69b14902f1184c 13945
+apps/mobile/src/i18n/translations/pl.json
+  s_4485041fe688cf::t_663484f3f8b2b4 14994
+apps/mobile/src/i18n/translations/en.json
+  s_4485041fe688cf::t_d2716c7250b66f 13692
+apps/mobile/src/i18n/translations/fr.json
+  s_38ffd1bcc1e71a::t_276854cfbdcd8e 13952
+apps/mobile/src/i18n/translations/ko.json
+  s_38ffd1bcc1e71a::t_c01405e0f5c5b0 13055
+apps/mobile/src/i18n/translations/ja.json
+  s_4485041fe688cf::t_0b505760a05de4 13136
+apps/mobile/src/i18n/translations/zh.json
+  s_4485041fe688cf::t_3d7fb4261f98fa 12747
+apps/mobile/src/i18n/translations/pt-BR.json
+  s_38ffd1bcc1e71a::t_7aff3d3342ced4 13895
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fca0e2f0c568fe93675663a4e2acb033d6dc72b7",
+  "prompts": {},
+  "sessions": {
+    "s_38ffd1bcc1e71a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23a54-4054-7f62-b543-0d9554b4c7d7",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": null
+    },
+    "s_4485041fe688cf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23a54-05d9-77f1-9ad6-ccfa5d320193",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
