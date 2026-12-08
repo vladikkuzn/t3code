@@ -3,6 +3,7 @@ apps/web/src/components/settings/scheduledTasksSettings.logic.ts
 apps/web/src/components/settings/ScheduledTasksSettings.tsx
   s_323041bd532435::t_91aa63a03d48b5 1689-1690
   s_323041bd532435::t_caf0fdd3f6772d 2358-2360,2365-2369,2394-2396,2412-2414,2430-2434
+  s_7a95a3bf5257cf::t_b76f78733b1202 2355
 apps/server/src/orchestration-v2/Orchestrator.ts
   s_323041bd532435::t_30429e4c9bc0d9 85,134-136,1813,19178
   s_323041bd532435::t_e8c54ac053ea61 3686
@@ -33,6 +34,14 @@ apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx
       "agent_id": {
         "tool": "codex",
         "id": "01a1f650-b7bc-7452-baaa-1decf6251386",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_7a95a3bf5257cf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a254ae-938a-7911-b832-c7480f68d325",
         "model": "gpt-6.1-terra"
       },
       "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
