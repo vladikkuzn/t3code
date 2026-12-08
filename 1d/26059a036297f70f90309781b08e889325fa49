@@ -1,6 +1,7 @@
 apps/server/src/provider/claudeUsageLimits.test.ts
   s_c798977cccc3a6::t_bcc3ac8a64a56e 89,95-98,161-169
   s_7652af8820cf26::t_422d6e8b895d40 89,95-98,161-169
+  s_04d27176f015ae::t_3c046bf0736daa 130-160,170-171
 apps/web/src/components/usage/UsageLimitsPooled.tsx
   s_c798977cccc3a6::t_bcc3ac8a64a56e 7,157,616,617-618,647-649,651-652
   s_7652af8820cf26::t_954d9408a3720a 7,157,617-618,647-649,651-654
@@ -10,6 +11,7 @@ apps/server/src/provider/claudeUsageLimits.ts
 apps/mobile/src/features/usage/UsageLimitsPooled.tsx
   s_c798977cccc3a6::t_bcc3ac8a64a56e 11,203-205,207,437,447,675-676
   s_7652af8820cf26::t_488ed2c37291a8 11,203-205,207,437,447,675-676,678-679
+  s_cf16d38376b482::t_338f842b273b03 206,677
 packages/contracts/src/providerUsageLimits.ts
   s_7652af8820cf26::t_3d338619eddee1 12-20,32
 packages/shared/src/usageLimits.test.ts
@@ -23,6 +25,14 @@ packages/shared/src/usageLimits.ts
   "base_commit_sha": "1d26059a036297f70f90309781b08e889325fa49",
   "prompts": {},
   "sessions": {
+    "s_04d27176f015ae": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25499-8228-7cd0-abb2-9dded8491652",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
     "s_7652af8820cf26": {
       "agent_id": {
         "tool": "claude",
@@ -36,6 +46,14 @@ packages/shared/src/usageLimits.ts
         "tool": "codex",
         "id": "01a1f615-dc19-7f93-b20c-7c2aedc0901e",
         "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_cf16d38376b482": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25497-9387-7ea3-a977-ebb1a24aed44",
+        "model": "gpt-6.2-sol"
       },
       "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
     }
