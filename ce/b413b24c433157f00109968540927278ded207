@@ -5,6 +5,8 @@ apps/server/src/mcp/OrchestratorMcpToolkit.integration.test.ts
   s_da499a9167deba::t_c7262b625075d6 460-487
 apps/server/src/mcp/OrchestratorMcpService.test.ts
   s_076c578e865c92::t_a82f79738e0388 2678-2679,2689-2690,2694-2700
+apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts
+  s_b9aeaca5385882::t_1bb00108889b33 2074-2081
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -24,6 +26,14 @@ apps/server/src/mcp/OrchestratorMcpService.test.ts
       "agent_id": {
         "tool": "codex",
         "id": "01a1f615-616e-7560-8907-0e3bb06a7c51",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_b9aeaca5385882": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a254ba-9ad3-7fc0-b1b1-62bd766dc6de",
         "model": "gpt-6.1-terra"
       },
       "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
