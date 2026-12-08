@@ -2,6 +2,8 @@ apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts
   s_36ec4ab7d5c8af::t_ffb965dcbec504 2996
 evals/mcp-tool-use/cases/orchestration.ndjson
   s_36ec4ab7d5c8af::t_ffb965dcbec504 47
+apps/server/src/persistence/reconcileV2PreviewMigration.test.ts
+  s_b9aeaca5385882::t_544cbd0241183a 115
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -30,6 +32,14 @@ evals/mcp-tool-use/cases/orchestration.ndjson
         "tool": "cursor",
         "id": "agent-371cf741-f799-4724-b310-ca62ea9b34fd",
         "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_b9aeaca5385882": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a254ba-9ad3-7fc0-b1b1-62bd766dc6de",
+        "model": "gpt-6.1-terra"
       },
       "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
     },
