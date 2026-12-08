@@ -1,0 +1,25 @@
+apps/server/src/orchestration-v2/ThreadManagementService.test.ts
+  s_b9aeaca5385882::t_5b280bb8d56b55 41,189-217
+apps/server/src/orchestration-v2/ThreadManagementService.ts
+  s_b9aeaca5385882::t_5b280bb8d56b55 69,2200-2211
+apps/server/src/mcp/OrchestratorMcpService.ts
+  s_b9aeaca5385882::t_5b280bb8d56b55 3365-3369
+apps/server/src/mcp/OrchestratorMcpService.test.ts
+  s_b9aeaca5385882::t_5b280bb8d56b55 2631,2659-2661,2677-2682
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8ecc63eb5ae9f2de62aeea5cde3e3c7deeb6389a",
+  "prompts": {},
+  "sessions": {
+    "s_b9aeaca5385882": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a254ba-9ad3-7fc0-b1b1-62bd766dc6de",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
