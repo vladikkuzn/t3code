@@ -1,0 +1,75 @@
+apps/mobile/src/i18n/translations/zh.json
+  s_38ffd1bcc1e71a::t_74425ab693c0e7 11791-11794
+apps/web/src/i18n/translations/de.json
+  s_38ffd1bcc1e71a::t_e19afb15887004 6682,6766-6768,6781-6782,6793,6801,8658,10964-10977,19038
+  s_6a953076274beb::t_c4a8009ec60446 8570-8571,21656-21667,22304
+apps/web/src/i18n/translations/es.json
+  s_38ffd1bcc1e71a::t_2da1e015831368 6608,6692-6694,6707-6708,6719,6727,8603,10825-10838,18973
+  s_6a953076274beb::t_c4a8009ec60446 8515-8516,21570-21581,22221
+apps/web/src/i18n/translations/fr.json
+  s_38ffd1bcc1e71a::t_382c27139552d5 6656,6740-6742,6755-6756,6767,6775,8650,10906-10919,19073
+  s_6a953076274beb::t_c4a8009ec60446 8562-8563,21688-21699,22336
+apps/web/src/i18n/translations/ja.json
+  s_38ffd1bcc1e71a::t_d1c26340288680 6260,6344-6346,6359-6360,6371,6379,8133,10336-10349,18094
+  s_6a953076274beb::t_c4a8009ec60446 8045-8046,20652-20665,21251
+apps/web/src/i18n/translations/ko.json
+  s_38ffd1bcc1e71a::t_0be3ad851c85d8 6150,6234-6236,6249-6250,6261,6269,8037,10194-10207,17977
+  s_6a953076274beb::t_c4a8009ec60446 7949-7950,20496-20508,21093
+apps/web/src/i18n/translations/pl.json
+  s_38ffd1bcc1e71a::t_6762f3fbbe7c1f 7343,7427-7429,7442-7443,7454,7462,9506,11830-11843,20420
+  s_6a953076274beb::t_c4a8009ec60446 9418-9419,23178-23189,23853
+apps/web/src/i18n/translations/pt-BR.json
+  s_38ffd1bcc1e71a::t_3b98adfbf5457f 6615,6699-6701,6714-6715,6726,6734,8631,10869-10882,19003
+  s_6a953076274beb::t_c4a8009ec60446 8543-8544,21596-21607,22241
+apps/web/src/i18n/translations/ru.json
+  s_38ffd1bcc1e71a::t_e5db84e6c8b578 7277,7361-7363,7376-7377,7388,7396,9434,11752-11765,20239
+  s_6a953076274beb::t_c4a8009ec60446 9346-9347,23000-23011,23683
+apps/web/src/i18n/translations/sv.json
+  s_38ffd1bcc1e71a::t_56453d219a00c6 6552,6636-6638,6651-6652,6663,6671,8549,10794-10807,18868
+  s_6a953076274beb::t_c4a8009ec60446 8461-8462,21458-21469,22077
+apps/web/src/i18n/translations/zh.json
+  s_38ffd1bcc1e71a::t_a8b64758a37676 5981,6065-6067,6080-6081,6092,6100,7850,9977-9990,17667
+  s_6a953076274beb::t_c4a8009ec60446 7762-7763,20144-20155,20715
+apps/web/src/i18n/translations/en.json
+  s_6a953076274beb::t_c4a8009ec60446 6479,6563-6565,6578-6579,6590,6598,8365-8366,8453,10668-10681,18753,21304-21315,21940
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "afa144c007faafcb16346ed3b038a0895a6d67e5",
+  "prompts": {},
+  "sessions": {
+    "s_38ffd1bcc1e71a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23a54-4054-7f62-b543-0d9554b4c7d7",
+        "model": "unknown"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_4453f1b79d6619": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23a54-1045-7980-80c1-3f46e5532805",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_4485041fe688cf": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23a54-05d9-77f1-9ad6-ccfa5d320193",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_6a953076274beb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23a85-5eed-7952-a013-1031b3f36457",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
