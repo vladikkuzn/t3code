@@ -1,0 +1,19 @@
+apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts
+  s_5041b8898f595c::t_01050eaf8de42d 1267
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "16027283ef25407e56eefeb5e770e34dbf3d236b",
+  "prompts": {},
+  "sessions": {
+    "s_5041b8898f595c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23a7d-5dc9-7052-bfdd-ec27b9c67ff3",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
