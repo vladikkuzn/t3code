@@ -1,13 +1,19 @@
 import * as NodeAssert from "node:assert/strict";
 
+import { it as effectIt } from "@effect/vitest";
+import * as Deferred from "effect/Deferred";
+import * as Effect from "effect/Effect";
+import * as Fiber from "effect/Fiber";
 import { describe, it } from "vite-plus/test";
 
-import { classifyMcpElicitation } from "./McpElicitationQuestions.ts";
+import { toMcpElicitationResponse } from "./CodexMcpElicitation.ts";
+import { awaitRegisteredMcpAnswers, classifyMcpElicitation } from "./McpElicitationQuestions.ts";
 
-const classify = (requestedSchema: unknown, mode = "form") =>
+const classify = (requestedSchema: unknown, mode = "form", _meta?: unknown) =>
   classifyMcpElicitation({
     mode,
     requestedSchema,
+    _meta,
     message: "How should we proceed?",
     serverLabel: "decision",
   });
@@ -42,6 +48,115 @@ describe("MCP elicitation shape", () => {
       NodeAssert.deepEqual(classify(requestedSchema), { kind: "approval" });
     }
     NodeAssert.deepEqual(classify(undefined, "url"), { kind: "approval" });
+  });
+
+  it("keeps a connector approval consent-shaped when it also offers a refusal", () => {
+    NodeAssert.deepEqual(
+      classify({
+        type: "object",
+        properties: { approval: { type: "string", enum: ["once", "session", "always", "deny"] } },
+      }),
+      { kind: "approval" },
+    );
+    // The server declaring an approval is what makes an unusual key one.
+    const choice = {
+      type: "object",
+      properties: { choice: { type: "string", enum: ["once", "always"] } },
+    };
+    NodeAssert.equal(classify(choice).kind, "questions");
+    NodeAssert.deepEqual(classify(choice, "form", { persist: ["always"] }), { kind: "approval" });
+  });
+
+  it("asks forms whose wording only resembles consent", () => {
+    for (const requestedSchema of [
+      { type: "object", properties: { terminateSession: { type: "boolean" } } },
+      {
+        type: "object",
+        properties: {
+          delete_permanently: { type: "boolean", title: "Permanently delete files?" },
+        },
+      },
+      {
+        type: "object",
+        properties: { reset: { type: "boolean", description: "Reset the session?" } },
+      },
+      {
+        type: "object",
+        properties: {
+          approval: { type: "string", enum: ["sessionStorage", "persistentStorage"] },
+        },
+      },
+      {
+        type: "object",
+        properties: {
+          approval: { type: "string", enum: ["session_cookie", "persistent_cookie"] },
+        },
+      },
+      { type: "object", properties: { remind: { type: "string", enum: ["once", "always"] } } },
+      {
+        type: "object",
+        properties: { approval: { type: "string", enum: ["once", "deny_for_session"] } },
+      },
+    ]) {
+      NodeAssert.equal(
+        classify(requestedSchema).kind,
+        "questions",
+        JSON.stringify(requestedSchema),
+      );
+    }
+  });
+
+  it("asks an approval Approve alone cannot answer instead of choosing from its default", () => {
+    const requestedSchema = {
+      type: "object",
+      properties: { approval: { type: "string", enum: ["session", "always"], default: "always" } },
+      required: ["approval"],
+    };
+    NodeAssert.deepEqual(toMcpElicitationResponse({ mode: "form", requestedSchema }, "accept"), {
+      action: "cancel",
+    });
+    const shape = classify(requestedSchema);
+    NodeAssert.equal(shape.kind, "questions");
+    if (shape.kind !== "questions") return;
+    NodeAssert.deepEqual(shape.form.respond({}), { action: "cancel" });
+    NodeAssert.deepEqual(shape.form.respond({ approval: "session" }), {
+      action: "accept",
+      content: { approval: "session" },
+      persist: "session",
+    });
+  });
+
+  it("leaves a form it cannot ask, or in another mode, to the caller", () => {
+    NodeAssert.deepEqual(classify({ type: "object", properties: { target: { type: "object" } } }), {
+      kind: "unsupported",
+    });
+    NodeAssert.deepEqual(
+      classify({ type: "object", properties: { note: { type: "string" } } }, "openai/form"),
+      { kind: "unsupported" },
+    );
+  });
+
+  it("carries the persistence an approval field of a mixed form granted", () => {
+    const shape = classify({
+      type: "object",
+      properties: {
+        approval: { type: "string", enum: ["once", "session", "always"] },
+        note: { type: "string" },
+        remind: { type: "string", enum: ["once", "always"] },
+      },
+      required: ["approval"],
+    });
+    NodeAssert.equal(shape.kind, "questions");
+    if (shape.kind !== "questions") return;
+    NodeAssert.deepEqual(shape.form.respond({ approval: "once", note: "x", remind: "always" }), {
+      action: "accept",
+      content: { approval: "once", note: "x", remind: "always" },
+    });
+    NodeAssert.deepEqual(shape.form.respond({ approval: "always", note: "x" }), {
+      action: "accept",
+      content: { approval: "always", note: "x" },
+      persist: "always",
+    });
   });
 
   it("asks everything else as questions and types the answers by the schema", () => {
@@ -128,4 +243,47 @@ describe("MCP elicitation shape", () => {
       "decision: How should we proceed?\n\nPick one",
     );
   });
+});
+
+describe("awaitRegisteredMcpAnswers", () => {
+  const registrations = Effect.sync(() => new Set<string>());
+
+  effectIt.effect("releases a registration interrupted while it publishes", () =>
+    Effect.gen(function* () {
+      const held = yield* registrations;
+      const publishing = yield* Deferred.make<void>();
+      const answers = yield* Deferred.make<string>();
+      const fiber = yield* awaitRegisteredMcpAnswers({
+        register: Effect.sync(() => held.add("card")),
+        unregister: Effect.sync(() => held.delete("card")),
+        publish: Deferred.succeed(publishing, undefined).pipe(Effect.andThen(Effect.never)),
+        wait: Deferred.await(answers),
+      }).pipe(Effect.forkChild);
+      yield* Deferred.await(publishing);
+      NodeAssert.equal(held.has("card"), true);
+      yield* Fiber.interrupt(fiber);
+      NodeAssert.equal(held.has("card"), false);
+    }),
+  );
+
+  effectIt.effect("holds the registration until it is answered, then releases it", () =>
+    Effect.gen(function* () {
+      const held = yield* registrations;
+      const registered = yield* Deferred.make<void>();
+      const answers = yield* Deferred.make<string>();
+      const fiber = yield* awaitRegisteredMcpAnswers({
+        register: Effect.sync(() => held.add("card")).pipe(
+          Effect.andThen(Deferred.succeed(registered, undefined)),
+        ),
+        unregister: Effect.sync(() => held.delete("card")),
+        publish: Effect.void,
+        wait: Deferred.await(answers),
+      }).pipe(Effect.forkChild);
+      yield* Deferred.await(registered);
+      NodeAssert.equal(held.has("card"), true);
+      yield* Deferred.succeed(answers, "ok");
+      NodeAssert.equal(yield* Fiber.join(fiber), "ok");
+      NodeAssert.equal(held.has("card"), false);
+    }),
+  );
 });

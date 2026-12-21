@@ -75,7 +75,8 @@ function distinctLabels(options: Option[]): Option[] {
   return hasDistinctLabels(relabeled) ? relabeled : options.map(quotedLabel);
 }
 
-function enumOptions(entries: unknown): Option[] | undefined {
+/** `enumNames` is the legacy way to title `enum` values; it applies only when it matches one to one. */
+function enumOptions(entries: unknown, names?: unknown): Option[] | undefined {
   if (
     !Array.isArray(entries) ||
     entries.length === 0 ||
@@ -84,6 +85,20 @@ function enumOptions(entries: unknown): Option[] | undefined {
     return undefined;
   const counts = new Map<string, number>();
   for (const value of entries) counts.set(value.trim(), (counts.get(value.trim()) ?? 0) + 1);
+  const titles =
+    Array.isArray(names) &&
+    names.length === entries.length &&
+    names.every((name): name is string => typeof name === "string" && name.trim() !== "")
+      ? names.map((name) => name.trim())
+      : undefined;
+  if (titles !== undefined) {
+    return distinctLabels(
+      entries.map((value, index) => {
+        const label = titles[index] ?? value;
+        return { label, description: label, value };
+      }),
+    );
+  }
   const options = entries.map((value) => {
     const plain = value.trim();
     const label = plain !== "" && counts.get(plain) === 1 ? plain : JSON.stringify(value);
@@ -118,7 +133,7 @@ function parseField(
       }
       const options = Array.isArray(property.oneOf)
         ? choiceOptions(property.oneOf, titledOption)
-        : enumOptions(property.enum);
+        : enumOptions(property.enum, property.enumNames);
       return options === undefined
         ? undefined
         : {
@@ -131,7 +146,7 @@ function parseField(
       const items = unknownRecord(property.items);
       const options =
         items?.type === "string"
-          ? enumOptions(items.enum)
+          ? enumOptions(items.enum, items.enumNames)
           : items !== undefined && items.type === undefined
             ? choiceOptions(items.anyOf, titledOption)
             : undefined;

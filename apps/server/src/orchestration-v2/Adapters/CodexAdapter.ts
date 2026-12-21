@@ -162,7 +162,10 @@ import {
   persistableCodexMcpTool,
   toMcpElicitationResponse,
 } from "../../provider/CodexMcpElicitation.ts";
-import { classifyMcpElicitation } from "../../provider/McpElicitationQuestions.ts";
+import {
+  awaitRegisteredMcpAnswers,
+  classifyMcpElicitation,
+} from "../../provider/McpElicitationQuestions.ts";
 import {
   codexHomeLaunchArgs,
   materializeCodexShadowHome,
@@ -1766,7 +1769,9 @@ type PendingCodexRuntimeRequest =
     }
   | {
       readonly type: "user_input";
-      readonly answers: Deferred.Deferred<ProviderUserInputAnswers, never>;
+      readonly answers: Deferred.Deferred<ProviderUserInputAnswers | null, never>;
+      // An MCP form's card: no answers, cancel and decline all settle it as cancelled.
+      readonly elicitation?: true;
     };
 
 type CodexWebSearchItem = {
@@ -7442,14 +7447,12 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                   mode: payload.mode,
                   requestedSchema:
                     "requestedSchema" in payload ? payload.requestedSchema : undefined,
+                  _meta: payload._meta,
                   message: payload.message,
                   serverLabel: payload.serverName,
                 });
             const acceptance = toMcpElicitationResponse(payload, "accept");
-            if (
-              shape.kind === "unsupported" ||
-              (shape.kind === "approval" && acceptance.action !== "accept")
-            ) {
+            if (shape.kind !== "questions" && acceptance.action !== "accept") {
               yield* Effect.logWarning("Cancelled an unsupported MCP elicitation.", {
                 serverName: payload.serverName,
                 mode: payload.mode,
@@ -7479,7 +7482,8 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               : undefined;
             if (shape.kind === "questions") {
               // Full access skips consent, but only the person can answer a question.
-              const nativeRequestId = `mcp-elicitation:${payload.serverName}:${yield* Ref.getAndUpdate(
+              // Native ids derive the card's node and item, so they name the turn.
+              const nativeRequestId = `mcp-elicitation:${context.nativeTurnId}:${payload.serverName}:${yield* Ref.getAndUpdate(
                 mcpElicitationQuestionOrdinal,
                 (current) => current + 1,
               )}`;
@@ -7490,41 +7494,70 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                 questions: [],
                 mappedQuestions: shape.form.questions,
               });
-              const answers = yield* Deferred.make<ProviderUserInputAnswers, never>();
-              yield* Ref.update(pendingRuntimeRequests, (current) => {
-                const updated = new Map(current);
-                updated.set(String(artifacts.request.id), { type: "user_input", answers });
-                return updated;
-              });
-              yield* emitProviderEvent({
-                type: "node.updated",
-                driver: CODEX_PROVIDER,
-                node: artifacts.node,
-              });
-              yield* emitProviderEvent({
-                type: "turn_item.updated",
-                driver: CODEX_PROVIDER,
-                turnItem: artifacts.turnItem,
-              });
-              yield* emitProviderEvent({
-                type: "runtime_request.updated",
-                driver: CODEX_PROVIDER,
-                threadId: artifacts.node.threadId,
-                runtimeRequest: artifacts.request,
-              });
-              // Codex ends this handler itself when the turn is interrupted.
-              const resolved = yield* Deferred.await(answers).pipe(
-                Effect.ensuring(
-                  Ref.update(pendingRuntimeRequests, (current) => {
-                    const updated = new Map(current);
-                    updated.delete(String(artifacts.request.id));
-                    return updated;
+              const answers = yield* Deferred.make<ProviderUserInputAnswers | null, never>();
+              const requestKey = String(artifacts.request.id);
+              // Codex ends this handler itself when the turn is interrupted, so the entry
+              // is released with the wait, however early that happens.
+              const resolved = yield* awaitRegisteredMcpAnswers({
+                wait: Deferred.await(answers),
+                register: Ref.update(pendingRuntimeRequests, (current) =>
+                  new Map(current).set(requestKey, {
+                    type: "user_input",
+                    answers,
+                    elicitation: true,
                   }),
                 ),
-              );
-              return shape.form.respond(
-                resolved,
+                unregister: Ref.update(pendingRuntimeRequests, (current) => {
+                  const updated = new Map(current);
+                  updated.delete(requestKey);
+                  return updated;
+                }),
+                publish: Effect.gen(function* () {
+                  yield* emitProviderEvent({
+                    type: "node.updated",
+                    driver: CODEX_PROVIDER,
+                    node: artifacts.node,
+                  });
+                  yield* emitProviderEvent({
+                    type: "turn_item.updated",
+                    driver: CODEX_PROVIDER,
+                    turnItem: artifacts.turnItem,
+                  });
+                  yield* emitProviderEvent({
+                    type: "runtime_request.updated",
+                    driver: CODEX_PROVIDER,
+                    threadId: artifacts.node.threadId,
+                    runtimeRequest: artifacts.request,
+                  });
+                }),
+              });
+              const reply = shape.form.respond(resolved);
+              return (
+                reply.action === "cancel"
+                  ? { action: "cancel" }
+                  : {
+                      action: "accept",
+                      content: reply.content,
+                      ...(reply.persist === undefined ? {} : { _meta: { persist: reply.persist } }),
+                    }
               ) satisfies CodexSchema.McpServerElicitationRequestResponse;
+            }
+
+            if (
+              shape.kind === "unsupported" &&
+              context.input.runtimePolicy.runtimeMode === "full-access"
+            ) {
+              // Full access skips consent, not a form T3 cannot ask: approving it would answer for the person.
+              yield* Effect.logWarning(
+                "Cancelled an MCP elicitation T3 cannot ask in full access.",
+                {
+                  serverName: payload.serverName,
+                  mode: payload.mode,
+                },
+              );
+              return {
+                action: "cancel",
+              } satisfies CodexSchema.McpServerElicitationRequestResponse;
             }
 
             // T3 Code asks only when a person has to answer, so its own request is never
@@ -7816,7 +7849,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               nativeRequestId: payload.itemId,
               questions: payload.questions,
             });
-            const answers = yield* Deferred.make<ProviderUserInputAnswers, never>();
+            const answers = yield* Deferred.make<ProviderUserInputAnswers | null, never>();
             yield* Ref.update(pendingRuntimeRequests, (current) => {
               const updated = new Map(current);
               updated.set(String(artifacts.request.id), {
@@ -7852,7 +7885,7 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
               ),
             );
             return {
-              answers: toCodexUserInputAnswers(resolved, artifacts.nativeQuestionIds),
+              answers: toCodexUserInputAnswers(resolved ?? {}, artifacts.nativeQuestionIds),
             } satisfies CodexSchema.ToolRequestUserInputResponse;
           }).pipe(Effect.orDie),
         );
@@ -11036,6 +11069,17 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                 });
               }
               if (pending.type === "user_input") {
+                if (pending.elicitation === true) {
+                  const dismissed =
+                    requestInput.answers === undefined ||
+                    requestInput.decision === "cancel" ||
+                    requestInput.decision === "decline";
+                  yield* Deferred.succeed(
+                    pending.answers,
+                    dismissed ? null : (requestInput.answers ?? null),
+                  );
+                  return;
+                }
                 if (requestInput.answers === undefined) {
                   return yield* new ProviderAdapter.ProviderAdapterRuntimeRequestResponseError({
                     driver: CODEX_PROVIDER,

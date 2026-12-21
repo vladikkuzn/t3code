@@ -67,6 +67,7 @@ import {
   toMcpElicitationResponse,
 } from "../../provider/CodexMcpElicitation.ts";
 import {
+  awaitRegisteredMcpAnswers,
   classifyMcpElicitation,
   type McpElicitationQuestionForm,
 } from "../../provider/McpElicitationQuestions.ts";
@@ -6332,6 +6333,8 @@ type PendingClaudeRuntimeRequest =
   | {
       readonly type: "user_input";
       readonly answers: Deferred.Deferred<ProviderUserInputAnswers | null, never>;
+      // An MCP form's card: no answers, cancel and decline all settle it as cancelled.
+      readonly elicitation?: true;
     };
 
 function claudeUserInputQuestions(input: unknown): ReadonlyArray<OrchestrationV2UserInputQuestion> {
@@ -15215,49 +15218,51 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
               questions: form.questions,
             });
             const answers = yield* Deferred.make<ProviderUserInputAnswers | null, never>();
-            yield* Ref.update(pendingRuntimeRequests, (current) => {
-              const updated = new Map(current);
-              updated.set(String(artifacts.request.id), { type: "user_input", answers });
-              return updated;
-            });
-            yield* Effect.all(
-              [
-                emitProviderEvent({
-                  type: "node.updated",
-                  driver: CLAUDE_PROVIDER,
-                  node: artifacts.node,
-                }),
-                emitProviderEvent({
-                  type: "runtime_request.updated",
-                  driver: CLAUDE_PROVIDER,
-                  runtimeRequest: artifacts.request,
-                }),
-                emitProviderEvent({
-                  type: "turn_item.updated",
-                  driver: CLAUDE_PROVIDER,
-                  turnItem: artifacts.turnItem,
-                }),
-              ],
-              { concurrency: 1 },
-            );
+            const requestKey = String(artifacts.request.id);
             // Closing the query aborts the signal, so a stopped session settles this as cancel.
-            const resolved = yield* awaitClaudeUserInputAnswers(
-              answers,
-              callbackOptions.signal,
-            ).pipe(
-              Effect.ensuring(
-                Ref.update(pendingRuntimeRequests, (current) => {
-                  const updated = new Map(current);
-                  updated.delete(String(artifacts.request.id));
-                  return updated;
+            const resolved = yield* awaitRegisteredMcpAnswers({
+              wait: awaitClaudeUserInputAnswers(answers, callbackOptions.signal),
+              register: Ref.update(pendingRuntimeRequests, (current) =>
+                new Map(current).set(requestKey, {
+                  type: "user_input",
+                  answers,
+                  elicitation: true,
                 }),
               ),
-            );
+              unregister: Ref.update(pendingRuntimeRequests, (current) => {
+                const updated = new Map(current);
+                updated.delete(requestKey);
+                return updated;
+              }),
+              publish: Effect.all(
+                [
+                  emitProviderEvent({
+                    type: "node.updated",
+                    driver: CLAUDE_PROVIDER,
+                    node: artifacts.node,
+                  }),
+                  emitProviderEvent({
+                    type: "runtime_request.updated",
+                    driver: CLAUDE_PROVIDER,
+                    runtimeRequest: artifacts.request,
+                  }),
+                  emitProviderEvent({
+                    type: "turn_item.updated",
+                    driver: CLAUDE_PROVIDER,
+                    turnItem: artifacts.turnItem,
+                  }),
+                ],
+                { concurrency: 1 },
+              ),
+            });
             if (!(yield* Deferred.isDone(answers))) yield* cancelWithdrawnRequest(artifacts);
             // Never null: the SDK reads null as answered out of band and leaves
             // the server waiting.
-            return form.respond(
-              callbackOptions.signal.aborted ? null : resolved,
+            const reply = form.respond(callbackOptions.signal.aborted ? null : resolved);
+            return (
+              reply.action === "cancel"
+                ? { action: "cancel" }
+                : { action: "accept", content: reply.content }
             ) satisfies ElicitationResult;
           },
         );
@@ -15284,8 +15289,8 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
           if (shape.kind === "questions" && context !== null) {
             return yield* askMcpElicitationQuestions(context, shape.form, callbackOptions);
           }
-          const acceptance =
-            shape.kind === "approval" ? claudeMcpElicitationAcceptance(request) : undefined;
+          // A form T3 cannot ask keeps the approval card it always had, and Approve sends no defaults.
+          const acceptance = claudeMcpElicitationAcceptance(request);
           if (acceptance === undefined || context === null) {
             yield* Effect.logWarning(
               "Cancelled an MCP elicitation the approval card cannot answer.",
@@ -18416,7 +18421,15 @@ export const makeClaudeAdapter = Effect.fn("makeClaudeAdapter")(function* (
                 });
               }
               if (pending.type === "user_input") {
-                yield* Deferred.succeed(pending.answers, requestInput.answers ?? null);
+                const dismissed =
+                  pending.elicitation === true &&
+                  (requestInput.answers === undefined ||
+                    requestInput.decision === "cancel" ||
+                    requestInput.decision === "decline");
+                yield* Deferred.succeed(
+                  pending.answers,
+                  dismissed ? null : (requestInput.answers ?? null),
+                );
                 return;
               }
               if (requestInput.decision === undefined) {

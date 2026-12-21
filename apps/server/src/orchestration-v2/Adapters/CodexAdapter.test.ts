@@ -1355,6 +1355,306 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
   );
 
   it.effect.each([
+    { name: "cancel", response: { decision: "cancel" as const }, expected: { action: "cancel" } },
+    {
+      name: "decline with empty answers",
+      response: { decision: "decline" as const, answers: {} },
+      expected: { action: "cancel" },
+    },
+    { name: "no answers", response: {}, expected: { action: "cancel" } },
+    {
+      name: "an empty submission of an all-optional form",
+      response: { answers: {} },
+      expected: { action: "accept", content: {} },
+    },
+  ])("settles an MCP question card from $name", ({ response, expected }) =>
+    Effect.gen(function* () {
+      let reply: unknown;
+      const { thread } = yield* openCodexHarness({
+        scenario: `mcp-question-dismiss-${expected.action}`,
+        client: {
+          onTurnStart: ({ threadId, turnId, controller }) =>
+            Effect.gen(function* () {
+              reply = yield* controller.sendServerRequest("mcpServer/elicitation/request", {
+                threadId,
+                turnId,
+                serverName: "decision",
+                mode: "form",
+                message: "Anything to add?",
+                requestedSchema: {
+                  type: "object",
+                  properties: { note: { type: "string", title: "Note" } },
+                },
+              });
+              yield* controller.completeTurn({ threadId, turnId, status: "completed" });
+            }),
+        },
+      });
+      const turn = yield* thread.startTurn("Ask for a note.");
+      const request = yield* turn.awaitRequest();
+      assert.equal(request.kind, "user_input");
+      yield* turn.respond({ requestId: request.id, ...response });
+      assert.equal((yield* turn.awaitTerminal()).status, "completed");
+      assert.deepEqual(reply, expected);
+    }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
+  );
+
+  it.effect("keeps question cards from different sessions apart", () =>
+    Effect.gen(function* () {
+      const askingClient = (): FakeCodexClientOptions => ({
+        onTurnStart: ({ threadId, turnId, prompt, controller }) =>
+          Effect.gen(function* () {
+            if (prompt === "Ask.") {
+              yield* controller.sendServerRequest("mcpServer/elicitation/request", {
+                threadId,
+                turnId,
+                serverName: "decision",
+                mode: "form",
+                message: "Which one?",
+                requestedSchema: {
+                  type: "object",
+                  properties: { pick: { type: "string", enum: ["a", "b"] } },
+                  required: ["pick"],
+                },
+              });
+            }
+            yield* controller.completeTurn({ threadId, turnId, status: "completed" });
+          }),
+      });
+      const ask = Effect.fnUntraced(function* (warmUp: boolean, scenario: string) {
+        const { harness, thread } = yield* openCodexHarness({
+          scenario,
+          client: askingClient(),
+        });
+        // A first turn makes this session's asking turn a different native turn.
+        if (warmUp) yield* (yield* thread.startTurn("Warm up.")).awaitTerminal();
+        const turn = yield* thread.startTurn("Ask.");
+        const request = yield* turn.awaitRequest();
+        const item = harness
+          .turnItems()
+          .findLast(
+            (entry) => entry.type === "user_input_request" && entry.requestId === request.id,
+          );
+        yield* turn.respond({ requestId: request.id, decision: "cancel" });
+        yield* turn.awaitTerminal();
+        return item;
+      });
+      const first = yield* ask(false, "mcp-question-session-1");
+      const second = yield* ask(true, "mcp-question-session-2");
+      assert.isDefined(first);
+      assert.isDefined(second);
+      assert.notEqual(first?.id, second?.id);
+      assert.notEqual(first?.nodeId, second?.nodeId);
+    }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
+  );
+
+  it.effect("drops an MCP question card when Codex resolves its request itself", () =>
+    Effect.gen(function* () {
+      const resolved = yield* Deferred.make<void>();
+      const outcome = yield* Deferred.make<unknown>();
+      const { thread } = yield* openCodexHarness({
+        scenario: "mcp-question-server-resolved",
+        client: {
+          onTurnStart: ({ threadId, turnId, controller }) =>
+            Effect.gen(function* () {
+              // Codex's protocol layer ends a handler when `serverRequest/resolved` names it.
+              yield* Effect.raceFirst(
+                controller
+                  .sendServerRequest("mcpServer/elicitation/request", {
+                    threadId,
+                    turnId,
+                    serverName: "decision",
+                    mode: "form",
+                    message: "Which one?",
+                    requestedSchema: {
+                      type: "object",
+                      properties: { pick: { type: "string", enum: ["a", "b"] } },
+                      required: ["pick"],
+                    },
+                  })
+                  .pipe(Effect.andThen(Deferred.succeed(outcome, "answered"))),
+                Deferred.await(resolved).pipe(
+                  Effect.andThen(Deferred.succeed(outcome, "resolved")),
+                ),
+              );
+              yield* controller.completeTurn({ threadId, turnId, status: "completed" });
+            }),
+        },
+      });
+      const turn = yield* thread.startTurn("Ask.");
+      const request = yield* turn.awaitRequest();
+      yield* Deferred.succeed(resolved, undefined);
+      assert.equal(yield* Deferred.await(outcome), "resolved");
+      assert.equal((yield* turn.awaitTerminal()).status, "completed");
+      const late = yield* Effect.flip(
+        turn.respond({ requestId: request.id, answers: { pick: "a" } }),
+      );
+      assert.include(JSON.stringify(late.cause), "No pending Codex runtime request");
+    }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
+  );
+
+  it.effect.each([
+    {
+      name: "a boolean named like a session",
+      properties: { terminateSession: { type: "boolean" } },
+    },
+    {
+      name: "an approval enum whose default is a permanent grant",
+      properties: { approval: { type: "string", enum: ["session", "always"], default: "always" } },
+      required: ["approval"],
+    },
+  ])("asks $name in full access instead of answering it", ({ properties, required }) =>
+    Effect.gen(function* () {
+      let reply: unknown;
+      const { thread } = yield* openCodexHarness({
+        scenario: `mcp-question-lookalike-${Object.keys(properties)[0]}`,
+        client: {
+          onTurnStart: ({ threadId, turnId, controller }) =>
+            Effect.gen(function* () {
+              reply = yield* controller.sendServerRequest("mcpServer/elicitation/request", {
+                threadId,
+                turnId,
+                serverName: "decision",
+                mode: "form",
+                message: "Go on?",
+                requestedSchema: { type: "object", properties, ...(required ? { required } : {}) },
+              });
+              yield* controller.completeTurn({ threadId, turnId, status: "completed" });
+            }),
+        },
+      });
+      const turn = yield* thread.startTurn("Ask.", {
+        runtimePolicy: { runtimeMode: "full-access" },
+      });
+      const request = yield* turn.awaitRequest();
+      assert.equal(request.kind, "user_input");
+      yield* turn.respond({ requestId: request.id, decision: "cancel" });
+      yield* turn.awaitTerminal();
+      assert.deepEqual(reply, { action: "cancel" });
+    }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
+  );
+
+  it.effect.each([
+    { runtimeMode: "approval-required" as const },
+    { runtimeMode: "full-access" as const },
+  ])("handles an openai/form request T3 cannot ask in $runtimeMode", ({ runtimeMode }) =>
+    Effect.gen(function* () {
+      let reply: unknown;
+      const { harness, thread } = yield* openCodexHarness({
+        scenario: `mcp-openai-form-${runtimeMode}`,
+        client: {
+          onTurnStart: ({ threadId, turnId, controller }) =>
+            Effect.gen(function* () {
+              reply = yield* controller.sendServerRequest("mcpServer/elicitation/request", {
+                threadId,
+                turnId,
+                serverName: "connector",
+                mode: "openai/form",
+                message: "Allow the connector to continue?",
+                requestedSchema: {
+                  type: "object",
+                  properties: { note: { type: "string", title: "Note" } },
+                },
+              });
+              yield* controller.completeTurn({ threadId, turnId, status: "completed" });
+            }),
+        },
+      });
+      const turn = yield* thread.startTurn("Use the connector.", {
+        runtimePolicy: { runtimeMode },
+      });
+      if (runtimeMode === "full-access") {
+        assert.equal((yield* turn.awaitTerminal()).status, "completed");
+        assert.isEmpty(harness.requests());
+        assert.deepEqual(reply, { action: "cancel" });
+        return;
+      }
+      const request = yield* turn.awaitRequest();
+      assert.equal(request.kind, "mcp-elicitation");
+      yield* turn.respond({ requestId: request.id, decision: "accept" });
+      assert.equal((yield* turn.awaitTerminal()).status, "completed");
+      assert.deepEqual(reply, { action: "accept", content: {} });
+    }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
+  );
+
+  it.effect("keeps T3's own MCP server on the approval card for a question-shaped schema", () =>
+    Effect.gen(function* () {
+      let reply: unknown;
+      const { thread } = yield* openCodexHarness({
+        scenario: "mcp-own-server-question-schema",
+        client: {
+          onTurnStart: ({ threadId, turnId, controller }) =>
+            Effect.gen(function* () {
+              reply = yield* controller.sendServerRequest("mcpServer/elicitation/request", {
+                threadId,
+                turnId,
+                serverName: "t3-code",
+                mode: "form",
+                message: "Run this tool?",
+                requestedSchema: {
+                  type: "object",
+                  properties: { note: { type: "string", title: "Note" } },
+                },
+              });
+              yield* controller.completeTurn({ threadId, turnId, status: "completed" });
+            }),
+        },
+      });
+      const turn = yield* thread.startTurn("Use T3.", {
+        runtimePolicy: { runtimeMode: "approval-required" },
+      });
+      const request = yield* turn.awaitRequest();
+      assert.equal(request.kind, "mcp-elicitation");
+      yield* turn.respond({ requestId: request.id, decision: "accept" });
+      yield* turn.awaitTerminal();
+      assert.deepEqual(reply, { action: "accept", content: {} });
+    }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
+  );
+
+  it.effect("tells Codex what an approval field of a mixed form granted", () =>
+    Effect.gen(function* () {
+      let reply: unknown;
+      const { thread } = yield* openCodexHarness({
+        scenario: "mcp-mixed-form-persist",
+        client: {
+          onTurnStart: ({ threadId, turnId, controller }) =>
+            Effect.gen(function* () {
+              reply = yield* controller.sendServerRequest("mcpServer/elicitation/request", {
+                threadId,
+                turnId,
+                serverName: "deploys",
+                mode: "form",
+                message: "Deploy?",
+                requestedSchema: {
+                  type: "object",
+                  properties: {
+                    approval: { type: "string", enum: ["once", "session", "always"] },
+                    note: { type: "string", title: "Note" },
+                  },
+                  required: ["approval"],
+                },
+              });
+              yield* controller.completeTurn({ threadId, turnId, status: "completed" });
+            }),
+        },
+      });
+      const turn = yield* thread.startTurn("Deploy.");
+      const request = yield* turn.awaitRequest();
+      assert.equal(request.kind, "user_input");
+      yield* turn.respond({
+        requestId: request.id,
+        answers: { approval: "session", note: "ship it" },
+      });
+      yield* turn.awaitTerminal();
+      assert.deepEqual(reply, {
+        action: "accept",
+        content: { approval: "session", note: "ship it" },
+        _meta: { persist: "session" },
+      });
+    }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
+  );
+
+  it.effect.each([
     { name: "dangerous command", networkApprovalContext: undefined, asks: false },
     {
       name: "managed-network command",

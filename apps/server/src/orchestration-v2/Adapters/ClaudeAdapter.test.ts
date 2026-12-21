@@ -5625,6 +5625,117 @@ describe("ClaudeAdapter MCP apps, startup status & elicitations", () => {
       }).pipe(Effect.provide(layerAdapterTest)),
     );
 
+    it.effect.each([
+      { name: "cancel", response: { decision: "cancel" as const }, expected: { action: "cancel" } },
+      {
+        name: "decline with empty answers",
+        response: { decision: "decline" as const, answers: {} },
+        expected: { action: "cancel" },
+      },
+      { name: "no answers", response: {}, expected: { action: "cancel" } },
+      {
+        name: "an empty submission of an all-optional form",
+        response: { answers: {} },
+        expected: { action: "accept", content: {} },
+      },
+    ] as const)("settles a question card from $name", ({ response, expected }) =>
+      Effect.gen(function* () {
+        const h = yield* makeClaudeHarness();
+        yield* h.startTurn("Ask for a note.");
+        const asked = yield* h.claude
+          .requestElicitation({
+            serverName: "decision",
+            message: "Anything to add?",
+            mode: "form",
+            requestedSchema: {
+              type: "object",
+              properties: { note: { type: "string", title: "Note" } },
+            },
+          })
+          .pipe(Effect.forkScoped);
+        const req = yield* h.harness.awaitRequest();
+        assert.equal(req.kind, "user_input");
+        yield* h.runtime.respondToRuntimeRequest({ requestId: req.id, ...response });
+        assert.deepEqual(yield* Fiber.join(asked), expected);
+      }).pipe(Effect.provide(layerAdapterTest)),
+    );
+
+    it.effect("cancels a question card when the interrupt aborts the pending elicitation", () =>
+      Effect.gen(function* () {
+        // oxlint-disable-next-line effecttsgo/abort-controller-in-effect -- simulating the SDK aborting on interrupt
+        const abort = new AbortController();
+        const h = yield* makeClaudeHarness({
+          query: { onInterrupt: () => Effect.sync(() => abort.abort()) },
+        });
+        yield* h.startTurn("Pick one.");
+        const asked = yield* h.claude
+          .requestElicitation(
+            {
+              serverName: "decision",
+              message: "Which one?",
+              mode: "form",
+              requestedSchema: {
+                type: "object",
+                properties: { pick: { type: "string", enum: ["a", "b"] } },
+                required: ["pick"],
+              },
+            },
+            { signal: abort.signal },
+          )
+          .pipe(Effect.forkScoped);
+        const req = yield* h.harness.awaitRequest();
+        assert.equal(req.kind, "user_input");
+        yield* h.runtime.interruptTurn({
+          providerThread: h.providerThread,
+          providerTurnId: h.lastProviderTurn().id,
+        });
+        assert.deepEqual(yield* Fiber.join(asked), { action: "cancel" });
+        yield* h.harness.awaitEventOf(
+          "runtime_request.updated",
+          (e) => e.runtimeRequest.id === req.id && e.runtimeRequest.status === "cancelled",
+        );
+        yield* Effect.flip(
+          h.runtime.respondToRuntimeRequest({ requestId: req.id, answers: { pick: "a" } }),
+        );
+      }).pipe(Effect.provide(layerAdapterTest)),
+    );
+
+    it.effect.each([
+      {
+        name: "T3 Code's own MCP server, whatever its schema",
+        serverName: "t3-code",
+        requestedSchema: {
+          type: "object",
+          properties: { note: { type: "string", title: "Note" } },
+        },
+      },
+      {
+        name: "a form with a field T3 cannot ask",
+        serverName: "deploys",
+        requestedSchema: {
+          type: "object",
+          properties: { target: { type: "object", properties: {} } },
+        },
+      },
+    ])("keeps the approval card for $name", ({ serverName, requestedSchema }) =>
+      Effect.gen(function* () {
+        const h = yield* makeClaudeHarness();
+        yield* h.startTurn("Deploy.");
+        const asked = yield* h.claude
+          .requestElicitation({
+            serverName,
+            message: "Run this?",
+            mode: "form",
+            requestedSchema,
+          })
+          .pipe(Effect.forkScoped);
+        const req = yield* h.harness.awaitRequest();
+        assert.equal(req.kind, "mcp-elicitation");
+        yield* h.runtime.respondToRuntimeRequest({ requestId: req.id, decision: "accept" });
+        assert.deepEqual(yield* Fiber.join(asked), { action: "accept", content: {} });
+      }).pipe(Effect.provide(layerAdapterTest)),
+    );
+
     it.effect("shows T3 Code's own recorded approval without server name and asks every time", () =>
       Effect.gen(function* () {
         const h = yield* makeClaudeHarness();

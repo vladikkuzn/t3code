@@ -3,13 +3,22 @@ import type {
   ProviderUserInputAnswers,
 } from "@t3tools/contracts";
 import { parseElicitationForm } from "@t3tools/provider-acp/server/elicitationForm";
+import * as Effect from "effect/Effect";
 
-import { isConsentShapedMcpElicitation } from "./CodexMcpElicitation.ts";
+import {
+  chosenMcpElicitationPersistence,
+  isConsentShapedMcpElicitation,
+} from "./CodexMcpElicitation.ts";
 
 type McpElicitationContentValue = string | number | boolean | string[];
 
 export type McpElicitationQuestionResponse =
-  | { readonly action: "accept"; readonly content: Record<string, McpElicitationContentValue> }
+  | {
+      readonly action: "accept";
+      readonly content: Record<string, McpElicitationContentValue>;
+      /** What an approval field in a mixed form granted; only Codex carries it back. */
+      readonly persist?: "session" | "always";
+    }
   | { readonly action: "cancel" };
 
 export interface McpElicitationQuestionForm {
@@ -25,16 +34,18 @@ export type McpElicitationShape =
 
 /**
  * Consent-shaped forms keep the approval card. Any other form is asked as a question card
- * through the mapper ACP uses, or is `unsupported` when that mapper cannot ask it: filling it
- * from schema defaults would answer for the person.
+ * through the mapper ACP uses, or is `unsupported` when that mapper cannot ask it. Callers
+ * decide what an unsupported form may do, but it is never answered from schema defaults.
  */
 export function classifyMcpElicitation(input: {
   readonly mode: string;
   readonly requestedSchema?: unknown;
+  readonly _meta?: unknown;
   readonly message: string;
   readonly serverLabel: string;
 }): McpElicitationShape {
   if (isConsentShapedMcpElicitation(input)) return { kind: "approval" };
+  if (input.mode !== "form") return { kind: "unsupported" };
   const message = input.message.trim();
   const heading = message === "" ? input.serverLabel : `${input.serverLabel}: ${message}`;
   const parsed = parseElicitationForm(input.requestedSchema, heading);
@@ -52,18 +63,35 @@ export function classifyMcpElicitation(input: {
       questions,
       respond: (answers) => {
         const content = answers === null ? undefined : parsed.content(answers);
-        return content === undefined
-          ? { action: "cancel" }
-          : {
-              action: "accept",
-              content: Object.fromEntries(
-                Object.entries(content).map(([key, value]) => [
-                  key,
-                  typeof value === "object" ? [...value] : value,
-                ]),
-              ),
-            };
+        if (content === undefined) return { action: "cancel" };
+        const persist = chosenMcpElicitationPersistence(input, content);
+        return {
+          action: "accept",
+          content: Object.fromEntries(
+            Object.entries(content).map(([key, value]) => [
+              key,
+              typeof value === "object" ? [...value] : value,
+            ]),
+          ),
+          ...(persist === undefined ? {} : { persist }),
+        };
       },
     },
   };
 }
+
+/**
+ * Registers a pending question, publishes it and waits for its answers. Release is tied to the
+ * registration, so an interrupt at any point after it, publishing included, leaves nothing behind.
+ */
+export const awaitRegisteredMcpAnswers = <A, E, R>(input: {
+  readonly register: Effect.Effect<unknown>;
+  readonly publish: Effect.Effect<unknown, E, R>;
+  readonly wait: Effect.Effect<A, E, R>;
+  readonly unregister: Effect.Effect<unknown>;
+}): Effect.Effect<A, E, R> =>
+  Effect.acquireUseRelease(
+    input.register,
+    () => input.publish.pipe(Effect.andThen(input.wait)),
+    () => input.unregister,
+  );

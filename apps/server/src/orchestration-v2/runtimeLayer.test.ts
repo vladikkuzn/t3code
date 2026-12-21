@@ -2688,7 +2688,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
       const orchestrator = yield* Orchestrator.OrchestratorV2;
       const eventSink = yield* EventSink.EventSinkV2;
 
-      const seedQuestion = Effect.fn("runtimeLayerTest.seedQuestion")(function* (name: string) {
+      const seedQuestion = Effect.fn("runtimeLayerTest.seedQuestion")(function* (
+        name: string,
+        live?: { readonly nativeId: string },
+      ) {
         const threadId = ThreadId.make(`${name}-thread`);
         const requestId = RuntimeRequestId.make(`${name}-request`);
         const nodeId = NodeId.make(`${name}-node`);
@@ -2745,10 +2748,19 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
                 id: requestId,
                 nodeId,
                 providerTurnId: null,
-                nativeRequestRef: null,
+                nativeRequestRef:
+                  live === undefined
+                    ? null
+                    : { driver, nativeId: live.nativeId, strength: "strong" },
                 kind: "user_input",
                 status: "pending",
-                responseCapability: { type: "message" },
+                responseCapability:
+                  live === undefined
+                    ? { type: "message" }
+                    : {
+                        type: "live",
+                        providerSessionId: ProviderSessionId.make(`${name}-session`),
+                      },
                 createdAt: now,
                 resolvedAt: null,
               },
@@ -2804,6 +2816,27 @@ it.layer(layerTest)("OrchestrationV2LayerLive", (it) => {
         "cancelled",
       );
       assert.lengthOf(dismissedProjection.messages, 0);
+
+      // A live question needs an answer, except a form an MCP server asked for.
+      const dismissFailure = (name: string, nativeId: string) =>
+        Effect.gen(function* () {
+          const seeded = yield* seedQuestion(name, { nativeId });
+          return yield* Effect.flip(
+            orchestrator.dispatch({
+              type: "thread.user-input.dismiss",
+              commandId: CommandId.make(`${name}-command`),
+              threadId: seeded.threadId,
+              requestId: seeded.requestId,
+            }),
+          );
+        });
+      const plainLive = yield* dismissFailure("runtime-live-question", "call-1");
+      assert.include(String(plainLive.cause), "This question needs an answer");
+      const mcpLive = yield* dismissFailure(
+        "runtime-mcp-question",
+        "mcp-elicitation:turn-1:deploys:0",
+      );
+      assert.notInclude(String(mcpLive.cause), "This question needs an answer");
 
       const settled = yield* seedQuestion("runtime-settle-question");
       yield* orchestrator.dispatch({

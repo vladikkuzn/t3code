@@ -227,6 +227,46 @@ describe("parseElicitationForm", () => {
     );
     assert.isUndefined(form.content({ extras: "true", tier: "pro" }));
   });
+
+  it("titles enum values with the legacy enumNames when they match one to one", () => {
+    const form = parseElicitationForm(
+      {
+        type: "object",
+        properties: {
+          size: { type: "string", enum: ["s", "l"], enumNames: ["Small", "Large"] },
+          tags: {
+            type: "array",
+            items: { type: "string", enum: ["a", "b"], enumNames: ["Alpha", "Beta"] },
+          },
+          odd: { type: "string", enum: ["x", "y"], enumNames: ["Only one"] },
+        },
+      },
+      "Pick",
+    );
+    assert(form !== undefined);
+    assert.deepStrictEqual(
+      form.questions.map((question) => question.options.map((o) => [o.label, o.value])),
+      [
+        [
+          ["Small", "s"],
+          ["Large", "l"],
+        ],
+        [
+          ["Alpha", "a"],
+          ["Beta", "b"],
+        ],
+        [
+          ["x", "x"],
+          ["y", "y"],
+        ],
+      ],
+    );
+    assert.deepStrictEqual(form.content({ size: "l", tags: ["b"], odd: "x" }), {
+      size: "l",
+      tags: ["b"],
+      odd: "x",
+    });
+  });
 });
 
 describe("withOptionalChoices", () => {
