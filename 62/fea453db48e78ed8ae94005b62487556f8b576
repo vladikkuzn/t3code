@@ -1,0 +1,58 @@
+packages/provider-acp/src/server/elicitationForm.ts
+  s_cefe060b577fd9::t_aea24d73250942 78-79,88-101,136,149
+apps/server/src/orchestration-v2/runtimeLayer.test.ts
+  s_cefe060b577fd9::t_2c8d9c2aec2603 2754,2760-2763,2835-2838
+  s_cefe060b577fd9::t_b31705133a4d7f 2691-2694,2751-2753,2757-2759,2820-2834,2839
+  s_cefe060b577fd9::t_82fc7b5cdba137 2840
+apps/server/src/orchestration-v2/Orchestrator.ts
+  s_cefe060b577fd9::t_2643cf0d9d88f7 14059-14063,14065
+  s_cefe060b577fd9::t_e7527ddc089e8e 14064
+apps/server/src/provider/McpElicitationQuestions.test.ts
+  s_cefe060b577fd9::t_cc963c70c47504 3-6,9-10,12,16,53-161,247-271,273-274,278-281,283-288
+  s_cefe060b577fd9::t_0595c9de54d481 272,275-277,282
+  s_cefe060b577fd9::t_14dad47efb4703 289
+apps/server/src/mcp/toolkits/thread/tools.ts
+  s_cefe060b577fd9::t_6c1702d81791c9 154
+apps/server/src/orchestration-v2/Adapters/CodexAdapter.test.ts
+  s_cefe060b577fd9::t_8e665d13e3672e 1492
+  s_cefe060b577fd9::t_2f968f179cc6b6 1357-1491,1493-1656
+packages/provider-acp/src/server/elicitationForm.test.ts
+  s_cefe060b577fd9::t_4820bb3c61fe6e 230-269
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapter.test.ts
+  s_cefe060b577fd9::t_e7527ddc089e8e 5641
+  s_cefe060b577fd9::t_b87af6ff4fefd8 5628-5640,5642-5738
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapter.ts
+  s_cefe060b577fd9::t_ee0a7dbde070f2 15223-15229,15232-15257,15261-15265,15292-15293,18424-18432
+  s_cefe060b577fd9::t_7e38e5d6cdb793 70
+  s_cefe060b577fd9::t_873bfbe2110df3 6336-6337,15221
+apps/server/src/provider/agentContextBudget.json
+  s_cefe060b577fd9::t_7578006b0f34fe 4
+apps/server/src/orchestration-v2/Adapters/CodexAdapter.ts
+  s_cefe060b577fd9::t_6ce6b0c4a34187 166-168,1772-1774,7450,7455,7485-7486,7497-7501,7503-7507,7510-7542,7546-7550,7558-7562,7852,7888,11072-11082
+  s_cefe060b577fd9::t_7e38e5d6cdb793 7502
+  s_cefe060b577fd9::t_ee0a7dbde070f2 7551-7557
+  s_cefe060b577fd9::t_5b83382d81c5e4 165
+apps/server/src/provider/McpElicitationQuestions.ts
+  s_cefe060b577fd9::t_7e38e5d6cdb793 90,95
+  s_cefe060b577fd9::t_6ce6b0c4a34187 6,82-89,91-94,96-97
+  s_cefe060b577fd9::t_c40471baec59d9 8-11,16-21,37-38,43,48,66-77
+apps/server/src/provider/CodexMcpElicitation.ts
+  s_cefe060b577fd9::t_ee0a7dbde070f2 356-374
+  s_cefe060b577fd9::t_b13c26dce35613 90,154,157,190-193,204-238,375-493,521,528-529,533
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "62fea453db48e78ed8ae94005b62487556f8b576",
+  "prompts": {},
+  "sessions": {
+    "s_cefe060b577fd9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8825bf0d-142f-4c1d-8229-c35e46c93595",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
