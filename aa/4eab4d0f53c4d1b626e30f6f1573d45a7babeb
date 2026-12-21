@@ -1,0 +1,47 @@
+apps/server/src/orchestration-v2/Adapters/CodexAdapter.test.ts
+  s_cefe060b577fd9::t_b5a536c7dd3b6e 1272-1356
+  s_cefe060b577fd9::t_4f1c16d343f431 1271
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapter.ts
+  s_cefe060b577fd9::t_91b44af0de2da1 15259-15261
+  s_cefe060b577fd9::t_ca190c9a704cc6 69-72,5437,5440-5441,6334,14996,15047,15196-15258,15262-15264,15272-15288,18419
+apps/server/src/provider/McpElicitationQuestions.test.ts
+  s_cefe060b577fd9::t_91b44af0de2da1 21,26,38,81,110-114
+  s_cefe060b577fd9::t_8f5f0e3ec0588b 1-20,22-25,27-37,39-80,82-109,115-131
+apps/server/src/orchestration-v2/Adapters/CodexAdapter.ts
+  s_cefe060b577fd9::t_1f7176af28280e 104
+  s_cefe060b577fd9::t_8198fac534c556 7443-7444
+  s_cefe060b577fd9::t_6ca656f1c33b3c 165,2813,5948-5949,5970-5981,7438-7442,7445-7447,7449-7452,7480-7529
+apps/server/src/provider/McpElicitationQuestions.ts
+  s_cefe060b577fd9::t_4d327251fe9b36 1-8,10-54,66-69
+  s_cefe060b577fd9::t_8198fac534c556 9
+  s_cefe060b577fd9::t_187dffb9bac84c 55-65
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapter.test.ts
+  s_cefe060b577fd9::t_8123f712dcdd39 5490,5498-5499,5530-5625
+  s_cefe060b577fd9::t_516b964cf2ef4d 5626-5627
+apps/server/src/provider/CodexMcpElicitation.ts
+  s_06d450f22970ac::t_10ec74ed57e47a 109-111,189-213,363-364
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aa4eab4d0f53c4d1b626e30f6f1573d45a7babeb",
+  "prompts": {},
+  "sessions": {
+    "s_06d450f22970ac": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ffb99d6-c414-4e33-a134-ffa75f2b2224",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_cefe060b577fd9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8825bf0d-142f-4c1d-8229-c35e46c93595",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
