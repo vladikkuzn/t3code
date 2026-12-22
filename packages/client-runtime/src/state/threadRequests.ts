@@ -567,7 +567,13 @@ export function derivePendingThreadRequests(
           multiSelect: question.multiSelect ?? false,
         })),
         responseCapability,
-        dismissible: item.responseMode === "message" || responseCapability === "message",
+        // An MCP server's form is the one live question a person may turn down; the server
+        // applies the same rule in `dispatchThreadUserInputDismiss`.
+        dismissible:
+          item.responseMode === "message" ||
+          responseCapability === "message" ||
+          (responseCapability === "live" &&
+            request.nativeRequestRef?.nativeId?.startsWith("mcp-elicitation:") === true),
         ...(item.responseMode === "message" || responseCapability === "message"
           ? { responseMode: "message" as const }
           : {}),

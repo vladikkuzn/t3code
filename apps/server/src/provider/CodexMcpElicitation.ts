@@ -87,7 +87,6 @@ function mcpElicitationPersistenceDecision(
 type McpElicitationResponseInput = {
   readonly mode: string;
   readonly requestedSchema?: unknown;
-  readonly _meta?: unknown;
 };
 
 function mcpElicitationFormFields(payload: McpElicitationResponseInput) {
@@ -109,18 +108,6 @@ function mcpElicitationFieldOptions(field: typeof McpElicitationFormField.Type) 
 
 const MCP_ELICITATION_ONCE_APPROVAL =
   /^(?:once|accept|approve|allow)(?:[_\s-]*(?:once(?:[_\s-]*only)?|this[_\s-]*time))?$/i;
-
-function isMcpElicitationPersistenceField(
-  key: string,
-  field: typeof McpElicitationFormField.Type,
-): boolean {
-  return (
-    mcpElicitationPersistenceDecision(key) !== null ||
-    key.toLowerCase() === "persist" ||
-    mcpElicitationPersistenceDecision(field.title ?? "") !== null ||
-    mcpElicitationPersistenceDecision(field.description ?? "") !== null
-  );
-}
 
 export function describeMcpElicitation(
   payload: EffectCodexSchema.McpServerElicitationRequestParams,
@@ -154,7 +141,7 @@ export function describeMcpElicitation(
       const decision = optionPersistenceDecision(option.value);
       if (decision) persistenceOptions.set(decision, option.label ?? "");
     }
-    if (field.type === "boolean" && isBooleanPersistenceField(key, field, metadata)) {
+    if (field.type === "boolean" && isBooleanPersistenceKey(key)) {
       persistenceOptions.set("acceptAlways", field.title ?? "");
     }
   }
@@ -187,12 +174,12 @@ export function describeMcpElicitation(
   };
 }
 
-// A form is consent-shaped when it has no fields, or every field only grants approval and
-// Approve alone can answer it. A field grants approval when its key or title says so, or the
-// server declared approval metadata, and its values are exact approval, persistence or refusal
-// tokens. Anything else asks the person something the approval card cannot carry.
+// Consent-shaped: no fields, or only approval fields that Approve alone can answer. A field is
+// one by its own key or title and exact approval, persistence or refusal values (one approving);
+// form metadata says nothing about a field. Any mode but form and url is never consent-shaped.
 export function isConsentShapedMcpElicitation(payload: McpElicitationResponseInput): boolean {
   if (payload.mode === "url") return true;
+  if (payload.mode !== "form") return false;
   const schema = payload.requestedSchema;
   if (typeof schema !== "object" || schema === null) return true;
   const properties: unknown = Reflect.get(schema, "properties");
@@ -201,14 +188,16 @@ export function isConsentShapedMcpElicitation(payload: McpElicitationResponseInp
   if (Object.keys(properties).length === 0) return true;
   const form = mcpElicitationFormFields(payload);
   if (form === undefined) return false;
-  const metadata = isMcpElicitationMetadata(payload._meta) ? payload._meta : undefined;
   return (
     Object.entries(form.properties ?? {}).every(([key, field]) => {
       const options = mcpElicitationFieldOptions(field);
-      return options.length > 0
-        ? isApprovalSignalled(key, field, metadata) &&
-            options.every((option) => approvalChoiceKind(option.value) !== undefined)
-        : field.type === "boolean" && isBooleanPersistenceField(key, field, metadata);
+      if (options.length === 0) return field.type === "boolean" && isBooleanPersistenceKey(key);
+      const kinds = options.map((option) => approvalChoiceKind(option.value));
+      return (
+        isApprovalSignalled(key, field) &&
+        kinds.every((kind) => kind !== undefined) &&
+        kinds.some((kind) => kind !== "refusal")
+      );
     }) && toMcpElicitationResponse(payload, "accept").action === "accept"
   );
 }
@@ -220,14 +209,17 @@ export function chosenMcpElicitationPersistence(
   content: Readonly<Record<string, unknown>>,
 ): "session" | "always" | undefined {
   const form = mcpElicitationFormFields(payload);
-  const metadata = isMcpElicitationMetadata(payload._meta) ? payload._meta : undefined;
   let chosen: "session" | "always" | undefined;
   for (const [key, field] of Object.entries(form?.properties ?? {})) {
     const value = content[key];
+    if (field.type === "boolean" && isBooleanPersistenceKey(key)) {
+      if (value === true) return "always";
+      continue;
+    }
     if (
       typeof value !== "string" ||
       mcpElicitationFieldOptions(field).length === 0 ||
-      !isApprovalSignalled(key, field, metadata)
+      !isApprovalSignalled(key, field)
     ) {
       continue;
     }
@@ -335,24 +327,6 @@ const NEGATED_CHOICE_WORDS = new Set([
   "wont",
 ]);
 
-// Whole words only, camelCase split first, so "unblock" is not read as a denial.
-function isApprovingSessionChoice(value: string): boolean {
-  if (mcpElicitationPersistenceDecision(value) !== "acceptForSession") return false;
-  const words = value
-    .replace(/['’]/g, "")
-    .replace(/([a-z])([A-Z])/g, "$1 $2")
-    .toLowerCase()
-    .split(/[^a-z]+/)
-    .filter((word) => word.length > 0);
-  if (words.length === 0 || words.some((word) => NEGATED_CHOICE_WORDS.has(word))) {
-    return false;
-  }
-  return (
-    words.every((word) => SESSION_SCOPE_WORDS.has(word)) ||
-    words.some((word) => APPROVING_CHOICE_WORDS.has(word))
-  );
-}
-
 const ALWAYS_WORDS = new Set([
   "always",
   "forever",
@@ -458,42 +432,22 @@ function optionPersistenceDecision(value: string): McpElicitationPersistenceDeci
   return kind === "session" ? "acceptForSession" : kind === "always" ? "acceptAlways" : null;
 }
 
-function hasApprovalMetadata(metadata: typeof McpElicitationMetadata.Type | undefined): boolean {
-  return (
-    metadata !== undefined &&
-    ((metadata.persist ?? undefined) !== undefined || metadata.allowPersistentApproval === true)
+function isApprovalSignalled(key: string, field: typeof McpElicitationFormField.Type): boolean {
+  return [key, field.title ?? ""].some((text) =>
+    choiceWords(text).some((word) => APPROVAL_SIGNAL_WORDS.has(word)),
   );
 }
 
-function isApprovalSignalled(
-  key: string,
-  field: typeof McpElicitationFormField.Type,
-  metadata: typeof McpElicitationMetadata.Type | undefined,
-): boolean {
-  return (
-    hasApprovalMetadata(metadata) ||
-    [key, field.title ?? ""].some((text) =>
-      choiceWords(text).some((word) => APPROVAL_SIGNAL_WORDS.has(word)),
-    )
-  );
-}
-
-// A boolean grants persistence by an exact key, or by the loose wording once the server
-// declares the request an approval; "Reset the session?" is not one.
-function isBooleanPersistenceField(
-  key: string,
-  field: typeof McpElicitationFormField.Type,
-  metadata: typeof McpElicitationMetadata.Type | undefined,
-): boolean {
-  return (
-    PERSISTENCE_KEYS.has(key.toLowerCase().replace(/[^a-z]/g, "")) ||
-    (hasApprovalMetadata(metadata) && isMcpElicitationPersistenceField(key, field))
-  );
+// A boolean grants persistence by an exact key; "Reset the session?" is not one.
+function isBooleanPersistenceKey(key: string): boolean {
+  return PERSISTENCE_KEYS.has(key.toLowerCase().replace(/[^a-z]/g, ""));
 }
 
 export function mcpElicitationOffersSessionApproval(payload: McpElicitationResponseInput): boolean {
   return Object.values(mcpElicitationFormFields(payload)?.properties ?? {}).some((field) =>
-    mcpElicitationFieldOptions(field).some((option) => isApprovingSessionChoice(option.value)),
+    mcpElicitationFieldOptions(field).some(
+      (option) => optionPersistenceDecision(option.value) === "acceptForSession",
+    ),
   );
 }
 
@@ -518,7 +472,6 @@ export function toMcpElicitationResponse(
         ? "always"
         : undefined;
   const form = mcpElicitationFormFields(payload);
-  const metadata = isMcpElicitationMetadata(payload._meta) ? payload._meta : undefined;
   const content: Record<string, Schema.Json> = {};
 
   for (const [key, field] of Object.entries(form?.properties ?? {})) {
@@ -530,7 +483,7 @@ export function toMcpElicitationResponse(
     );
     if (chosenOption) {
       content[key] = chosenOption.value;
-    } else if (field.type === "boolean" && isBooleanPersistenceField(key, field, metadata)) {
+    } else if (field.type === "boolean" && isBooleanPersistenceKey(key)) {
       content[key] = decision === "acceptAlways";
     }
   }

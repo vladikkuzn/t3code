@@ -7447,7 +7447,6 @@ export const makeCodexAdapter = Effect.fn("makeCodexAdapter")(function* (
                   mode: payload.mode,
                   requestedSchema:
                     "requestedSchema" in payload ? payload.requestedSchema : undefined,
-                  _meta: payload._meta,
                   message: payload.message,
                   serverLabel: payload.serverName,
                 });

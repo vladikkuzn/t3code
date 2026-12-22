@@ -40,7 +40,6 @@ export type McpElicitationShape =
 export function classifyMcpElicitation(input: {
   readonly mode: string;
   readonly requestedSchema?: unknown;
-  readonly _meta?: unknown;
   readonly message: string;
   readonly serverLabel: string;
 }): McpElicitationShape {

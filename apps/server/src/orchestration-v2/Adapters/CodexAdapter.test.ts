@@ -1457,7 +1457,9 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
         client: {
           onTurnStart: ({ threadId, turnId, controller }) =>
             Effect.gen(function* () {
-              // Codex's protocol layer ends a handler when `serverRequest/resolved` names it.
+              // The fake client calls handlers directly, so it cannot send `serverRequest/resolved`. In
+              // the real client `releaseResolvedRequest` (effect-codex-app-server protocol.ts)
+              // removes the request's fiber from its FiberMap, which interrupts the handler as here.
               yield* Effect.raceFirst(
                 controller
                   .sendServerRequest("mcpServer/elicitation/request", {
@@ -1499,15 +1501,20 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
       properties: { terminateSession: { type: "boolean" } },
     },
     {
+      name: "a boolean named like a session in a request that declares persistence",
+      properties: { terminateSession: { type: "boolean" } },
+      meta: { persist: ["session", "always"] },
+    },
+    {
       name: "an approval enum whose default is a permanent grant",
       properties: { approval: { type: "string", enum: ["session", "always"], default: "always" } },
       required: ["approval"],
     },
-  ])("asks $name in full access instead of answering it", ({ properties, required }) =>
+  ])("asks $name in full access instead of answering it", ({ name, properties, required, meta }) =>
     Effect.gen(function* () {
       let reply: unknown;
       const { thread } = yield* openCodexHarness({
-        scenario: `mcp-question-lookalike-${Object.keys(properties)[0]}`,
+        scenario: `mcp-question-lookalike-${name.replaceAll(" ", "-")}`,
         client: {
           onTurnStart: ({ threadId, turnId, controller }) =>
             Effect.gen(function* () {
@@ -1517,6 +1524,7 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
                 serverName: "decision",
                 mode: "form",
                 message: "Go on?",
+                ...(meta === undefined ? {} : { _meta: meta }),
                 requestedSchema: { type: "object", properties, ...(required ? { required } : {}) },
               });
               yield* controller.completeTurn({ threadId, turnId, status: "completed" });
@@ -1535,46 +1543,55 @@ describe("CodexAdapter model, approvals, MCP & steering", () => {
   );
 
   it.effect.each([
-    { runtimeMode: "approval-required" as const },
-    { runtimeMode: "full-access" as const },
-  ])("handles an openai/form request T3 cannot ask in $runtimeMode", ({ runtimeMode }) =>
-    Effect.gen(function* () {
-      let reply: unknown;
-      const { harness, thread } = yield* openCodexHarness({
-        scenario: `mcp-openai-form-${runtimeMode}`,
-        client: {
-          onTurnStart: ({ threadId, turnId, controller }) =>
-            Effect.gen(function* () {
-              reply = yield* controller.sendServerRequest("mcpServer/elicitation/request", {
-                threadId,
-                turnId,
-                serverName: "connector",
-                mode: "openai/form",
-                message: "Allow the connector to continue?",
-                requestedSchema: {
-                  type: "object",
-                  properties: { note: { type: "string", title: "Note" } },
-                },
-              });
-              yield* controller.completeTurn({ threadId, turnId, status: "completed" });
-            }),
-        },
-      });
-      const turn = yield* thread.startTurn("Use the connector.", {
-        runtimePolicy: { runtimeMode },
-      });
-      if (runtimeMode === "full-access") {
+    {
+      runtimeMode: "approval-required" as const,
+      mode: "openai/form",
+      properties: { note: { type: "string" } },
+    },
+    {
+      runtimeMode: "full-access" as const,
+      mode: "openai/form",
+      properties: { note: { type: "string" } },
+    },
+    { runtimeMode: "approval-required" as const, mode: "openaiForm", properties: {} },
+    { runtimeMode: "full-access" as const, mode: "openaiForm", properties: {} },
+  ])(
+    "handles a $mode request with fields $properties in $runtimeMode",
+    ({ runtimeMode, mode, properties }) =>
+      Effect.gen(function* () {
+        let reply: unknown;
+        const { harness, thread } = yield* openCodexHarness({
+          scenario: `mcp-openai-form-${runtimeMode}-${mode.replace("/", "-")}-${Object.keys(properties).length}`,
+          client: {
+            onTurnStart: ({ threadId, turnId, controller }) =>
+              Effect.gen(function* () {
+                reply = yield* controller.sendServerRequest("mcpServer/elicitation/request", {
+                  threadId,
+                  turnId,
+                  serverName: "connector",
+                  mode,
+                  message: "Allow the connector to continue?",
+                  requestedSchema: { type: "object", properties },
+                });
+                yield* controller.completeTurn({ threadId, turnId, status: "completed" });
+              }),
+          },
+        });
+        const turn = yield* thread.startTurn("Use the connector.", {
+          runtimePolicy: { runtimeMode },
+        });
+        if (runtimeMode === "full-access") {
+          assert.equal((yield* turn.awaitTerminal()).status, "completed");
+          assert.isEmpty(harness.requests());
+          assert.deepEqual(reply, { action: "cancel" });
+          return;
+        }
+        const request = yield* turn.awaitRequest();
+        assert.equal(request.kind, "mcp-elicitation");
+        yield* turn.respond({ requestId: request.id, decision: "accept" });
         assert.equal((yield* turn.awaitTerminal()).status, "completed");
-        assert.isEmpty(harness.requests());
-        assert.deepEqual(reply, { action: "cancel" });
-        return;
-      }
-      const request = yield* turn.awaitRequest();
-      assert.equal(request.kind, "mcp-elicitation");
-      yield* turn.respond({ requestId: request.id, decision: "accept" });
-      assert.equal((yield* turn.awaitTerminal()).status, "completed");
-      assert.deepEqual(reply, { action: "accept", content: {} });
-    }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
+        assert.deepEqual(reply, { action: "accept", content: {} });
+      }).pipe(Effect.scoped, Effect.provide(layerAdapterTest)),
   );
 
   it.effect("keeps T3's own MCP server on the approval card for a question-shaped schema", () =>

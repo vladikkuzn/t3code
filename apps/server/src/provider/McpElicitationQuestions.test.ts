@@ -9,11 +9,10 @@ import { describe, it } from "vite-plus/test";
 import { toMcpElicitationResponse } from "./CodexMcpElicitation.ts";
 import { awaitRegisteredMcpAnswers, classifyMcpElicitation } from "./McpElicitationQuestions.ts";
 
-const classify = (requestedSchema: unknown, mode = "form", _meta?: unknown) =>
+const classify = (requestedSchema: unknown, mode = "form") =>
   classifyMcpElicitation({
     mode,
     requestedSchema,
-    _meta,
     message: "How should we proceed?",
     serverLabel: "decision",
   });
@@ -58,13 +57,36 @@ describe("MCP elicitation shape", () => {
       }),
       { kind: "approval" },
     );
-    // The server declaring an approval is what makes an unusual key one.
-    const choice = {
-      type: "object",
-      properties: { choice: { type: "string", enum: ["once", "always"] } },
-    };
-    NodeAssert.equal(classify(choice).kind, "questions");
-    NodeAssert.deepEqual(classify(choice, "form", { persist: ["always"] }), { kind: "approval" });
+    // A field's own key or title is its approval evidence, not the form's metadata.
+    NodeAssert.equal(
+      classify({
+        type: "object",
+        properties: { choice: { type: "string", enum: ["once", "always"] } },
+      }).kind,
+      "questions",
+    );
+  });
+
+  it("does not treat a field that only refuses as an approval", () => {
+    for (const values of [["no", "never"], ["no", "cancel"], ["deny"]]) {
+      NodeAssert.equal(
+        classify({
+          type: "object",
+          properties: { access: { type: "string", enum: values } },
+        }).kind,
+        "questions",
+        values.join(),
+      );
+    }
+  });
+
+  it("leaves every mode but form and url to the caller, even when it has no fields", () => {
+    for (const mode of ["openai/form", "openaiForm"]) {
+      NodeAssert.deepEqual(classify({ type: "object", properties: {} }, mode), {
+        kind: "unsupported",
+      });
+      NodeAssert.deepEqual(classify({ type: "object" }, mode), { kind: "unsupported" });
+    }
   });
 
   it("asks forms whose wording only resembles consent", () => {
@@ -156,6 +178,31 @@ describe("MCP elicitation shape", () => {
       action: "accept",
       content: { approval: "always", note: "x" },
       persist: "always",
+    });
+  });
+
+  it("carries a persistence toggle a mixed form's person switched on", () => {
+    const shape = classify({
+      type: "object",
+      properties: {
+        persist: { type: "boolean", title: "Remember this" },
+        note: { type: "string" },
+        terminateSession: { type: "boolean" },
+      },
+    });
+    NodeAssert.equal(shape.kind, "questions");
+    if (shape.kind !== "questions") return;
+    NodeAssert.deepEqual(
+      shape.form.respond({ persist: "true", note: "x", terminateSession: "true" }),
+      {
+        action: "accept",
+        content: { persist: true, note: "x", terminateSession: true },
+        persist: "always",
+      },
+    );
+    NodeAssert.deepEqual(shape.form.respond({ persist: "false", terminateSession: "true" }), {
+      action: "accept",
+      content: { persist: false, terminateSession: true },
     });
   });
 

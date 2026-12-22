@@ -7,6 +7,7 @@ import {
   ThreadId,
   type ScopedThreadRef,
   NodeId,
+  ProviderDriverKind,
   ProviderSessionId,
   RuntimeRequestId,
   TurnItemId,
@@ -317,6 +318,31 @@ describe("pending v2 questions", () => {
         ],
       },
     ]);
+  });
+});
+
+describe("dismissing a live question", () => {
+  const live = (nativeId: string | null): OrchestrationV2ThreadProjection => ({
+    ...projection,
+    runtimeRequests: projection.runtimeRequests.map((request) => ({
+      ...request,
+      nativeRequestRef:
+        nativeId === null
+          ? null
+          : { driver: ProviderDriverKind.make("codex"), nativeId, strength: "strong" },
+      responseCapability: { type: "live", providerSessionId: ProviderSessionId.make("session") },
+    })),
+    turnItems: projection.turnItems.map((item) =>
+      item.type === "user_input_request" ? { ...item, responseMode: undefined } : item,
+    ),
+  });
+
+  it("is allowed only for a form an MCP server asked for", () => {
+    const dismissibleOf = (nativeId: string | null) =>
+      derivePendingThreadRequests(live(nativeId)).userInputs.map((input) => input.dismissible);
+    expect(dismissibleOf("mcp-elicitation:turn-1:deploys:0")).toEqual([true]);
+    expect(dismissibleOf("call-1")).toEqual([false]);
+    expect(dismissibleOf(null)).toEqual([false]);
   });
 });
 

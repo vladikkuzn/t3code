@@ -3479,6 +3479,126 @@ it.effect("keeps a live question's answer after the provider reports it resolved
   }).pipe(Effect.provide(layerTest)),
 );
 
+it.effect("sends a dismissed live MCP question to its provider session as a cancel", () =>
+  Effect.gen(function* () {
+    const orchestrator = yield* Orchestrator.OrchestratorV2;
+    const projections = yield* ProjectionStore.ProjectionStoreV2;
+    const outbox = yield* EffectOutbox.EffectOutboxV2;
+    const threadId = ThreadId.make("thread:dismiss-live-mcp");
+    const sessionId = ProviderSessionId.make("session:dismiss-live-mcp");
+    const nodeId = NodeId.make("node:dismiss-live-mcp");
+    const now = yield* DateTime.now;
+    yield* orchestrator.dispatch({
+      type: "thread.create",
+      commandId: CommandId.make("create-dismiss-live-mcp"),
+      threadId,
+      projectId: ProjectId.make("project:dismiss-live-mcp"),
+      title: "Dismiss live MCP question",
+      modelSelection,
+      runtimeMode: "full-access",
+      interactionMode: "default",
+      branch: null,
+      worktreePath: null,
+      createdBy: "user",
+      creationSource: "web",
+    });
+    yield* projections.apply({
+      id: EventId.make("dismiss-live-mcp:session"),
+      type: "provider-session.attached",
+      threadId,
+      occurredAt: now,
+      payload: {
+        id: sessionId,
+        driver: adapter.driver,
+        providerInstanceId: instanceId,
+        status: "ready",
+        cwd: "/repo",
+        model: modelSelection.model,
+        capabilities: CodexProviderCapabilities,
+        createdAt: now,
+        updatedAt: now,
+        lastError: null,
+      },
+    });
+    const seed = Effect.fnUntraced(function* (name: string, nativeId: string) {
+      const requestId = RuntimeRequestId.make(`request:dismiss-live-mcp:${name}`);
+      yield* projections.apply({
+        id: EventId.make(`dismiss-live-mcp:${name}:request`),
+        type: "runtime-request.updated",
+        threadId,
+        occurredAt: now,
+        payload: {
+          id: requestId,
+          nodeId,
+          providerTurnId: null,
+          nativeRequestRef: { driver: adapter.driver, nativeId, strength: "strong" },
+          kind: "user_input",
+          status: "pending",
+          responseCapability: { type: "live", providerSessionId: sessionId },
+          createdAt: now,
+          resolvedAt: null,
+        },
+      });
+      return requestId;
+    });
+    yield* projections.apply({
+      id: EventId.make("dismiss-live-mcp:node"),
+      type: "node.updated",
+      threadId,
+      occurredAt: now,
+      payload: {
+        id: nodeId,
+        threadId,
+        runId: null,
+        parentNodeId: null,
+        rootNodeId: nodeId,
+        kind: "user_input_request",
+        status: "waiting",
+        countsForRun: false,
+        providerThreadId: null,
+        providerTurnId: null,
+        nativeItemRef: null,
+        runtimeRequestId: null,
+        checkpointScopeId: null,
+        startedAt: now,
+        completedAt: null,
+      },
+    });
+    const plain = yield* seed("plain", "call-1");
+    const mcp = yield* seed("mcp", "mcp-elicitation:turn-1:deploys:0");
+    const refused = yield* orchestrator
+      .dispatch({
+        type: "thread.user-input.dismiss",
+        commandId: CommandId.make("dismiss-live-mcp:plain"),
+        threadId,
+        requestId: plain,
+      })
+      .pipe(Effect.result);
+    assert.isTrue(Result.isFailure(refused));
+    assert.equal((yield* projections.getRuntimeRequest(threadId, plain))?.status, "pending");
+
+    const commandId = CommandId.make("dismiss-live-mcp:mcp");
+    yield* orchestrator.dispatch({
+      type: "thread.user-input.dismiss",
+      commandId,
+      threadId,
+      requestId: mcp,
+    });
+    assert.equal((yield* projections.getRuntimeRequest(threadId, mcp))?.status, "resolved");
+    assert.deepEqual(
+      (yield* outbox.listByCommandId(commandId)).map((effect) => effect.request),
+      [
+        {
+          type: "runtime-request.respond",
+          providerSessionId: sessionId,
+          requestId: mcp,
+          decision: "cancel",
+        },
+      ],
+    );
+  }).pipe(Effect.provide(layerTest)),
+);
+
 it.effect("deletes a thread without reading its finished runs' history", () =>
   Effect.gen(function* () {
     const orchestrator = yield* Orchestrator.OrchestratorV2;
