@@ -1,0 +1,43 @@
+packages/client-runtime/src/state/threadRequests.ts
+  s_cefe060b577fd9::t_996bc2cf88db05 570-576
+apps/server/src/mcp/toolkits/thread/tools.ts
+  s_cefe060b577fd9::t_707cdad5b70f84 154
+apps/server/src/provider/CodexMcpElicitation.ts
+  s_cefe060b577fd9::t_ebbc1fd177c368 144,182,194-200,215-218,222,435-437,441-443,448-450
+  s_cefe060b577fd9::t_69c402251828a6 486
+  s_cefe060b577fd9::t_c7d599c67331b9 177-179
+packages/client-runtime/src/state/threadRequests.test.ts
+  s_cefe060b577fd9::t_7d661e8729e4bf 324-348
+  s_cefe060b577fd9::t_ba96e914ac6944 10
+apps/server/src/orchestration-v2/runtimeLayer.test.ts
+  s_cefe060b577fd9::t_4b33c1b86c17cc 2691,2748,2751
+apps/server/src/provider/agentContextBudget.json
+  s_cefe060b577fd9::t_707cdad5b70f84 4
+apps/server/src/provider/McpElicitationQuestions.test.ts
+  s_cefe060b577fd9::t_551b9248e5bc58 195-202
+  s_cefe060b577fd9::t_6e36140c6df843 12
+  s_cefe060b577fd9::t_c05ed80938826f 60-89,184-194,203-207
+  s_cefe060b577fd9::t_6f0d681cfd64d7 208
+apps/server/src/orchestration-v2/Adapters/CodexAdapter.test.ts
+  s_cefe060b577fd9::t_59e28219c37a60 1460-1462
+  s_cefe060b577fd9::t_c05ed80938826f 1504-1507,1513,1527
+  s_cefe060b577fd9::t_551b9248e5bc58 1503,1517,1546-1591,1593-1594
+apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts
+  s_cefe060b577fd9::t_d170e2ab174c56 3482-3601
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6024dc54be9d113462df46e1eee54e86b34b4434",
+  "prompts": {},
+  "sessions": {
+    "s_cefe060b577fd9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8825bf0d-142f-4c1d-8229-c35e46c93595",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
