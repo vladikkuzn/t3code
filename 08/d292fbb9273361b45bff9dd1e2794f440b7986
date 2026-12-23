@@ -1,0 +1,41 @@
+apps/mobile/src/i18n/translations/de.json
+  s_39a1d24f6c87c3::t_339198fe2179b2 5615
+apps/mobile/src/i18n/translations/es.json
+  s_39a1d24f6c87c3::t_e321b29e5b0b0b 5473
+apps/mobile/src/i18n/translations/fr.json
+  s_39a1d24f6c87c3::t_9b08b6851a9d1f 5499
+apps/mobile/src/i18n/translations/pt-BR.json
+  s_39a1d24f6c87c3::t_1a4bda549d39ba 5437
+apps/mobile/src/i18n/translations/ru.json
+  s_39a1d24f6c87c3::t_6eab9ad674c7c8 5719
+apps/mobile/src/i18n/translations/sv.json
+  s_39a1d24f6c87c3::t_b9f9075cb43ed7 5243
+apps/web/src/i18n/translations/de.json
+  s_39a1d24f6c87c3::t_554689083f955e 2596
+apps/web/src/i18n/translations/es.json
+  s_39a1d24f6c87c3::t_77e0378b51ae83 2482
+apps/web/src/i18n/translations/fr.json
+  s_39a1d24f6c87c3::t_6d5e06cfe9d3e1 2508
+apps/web/src/i18n/translations/pt-BR.json
+  s_39a1d24f6c87c3::t_5d873c7e4074cc 2446
+apps/web/src/i18n/translations/ru.json
+  s_39a1d24f6c87c3::t_244850b7ad40df 2691
+apps/web/src/i18n/translations/sv.json
+  s_39a1d24f6c87c3::t_bf0e1fe2e66f26 2252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "08d292fbb9273361b45bff9dd1e2794f440b7986",
+  "prompts": {},
+  "sessions": {
+    "s_39a1d24f6c87c3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "182d84b6-6965-4c84-9901-f9e0835ec5b4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
