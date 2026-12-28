@@ -1,0 +1,30 @@
+apps/mobile/src/features/usage/UsageLimitsPooled.tsx
+  s_cfb58c6e5b2f75::t_1c3e0e8d16d616 13,243
+apps/mobile-nitro/src/features/usage/UsageLimits.tsx
+  s_cfb58c6e5b2f75::t_1c3e0e8d16d616 11,220,328-332
+apps/web/src/components/usage/UsageLimitsPooled.tsx
+  s_cfb58c6e5b2f75::t_1c3e0e8d16d616 8,711
+packages/shared/src/usageLimits.ts
+  s_cfb58c6e5b2f75::t_1c3e0e8d16d616 1102-1106
+packages/shared/src/usageLimits.test.ts
+  s_cfb58c6e5b2f75::t_1c3e0e8d16d616 21,1028-1040
+  s_cfb58c6e5b2f75::t_e0db70985da576 1041-1043
+apps/mobile-nitro/src/features/usage/UsageAccountScreen.tsx
+  s_cfb58c6e5b2f75::t_ee24f35f51ae9c 15,192,241-245
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "fdefb4b32aa37dccb58f4983cf3e64ef1602d3b7",
+  "prompts": {},
+  "sessions": {
+    "s_cfb58c6e5b2f75": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bddd-e7cc-7102-aa3f-7db0a4fe089b",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
