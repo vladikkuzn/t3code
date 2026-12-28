@@ -1,0 +1,61 @@
+apps/mobile/src/i18n/translations/zh.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 21272-21274
+apps/web/src/i18n/translations/pl.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 12838,12849
+apps/web/src/i18n/translations/de.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 12341,12352
+apps/mobile/src/i18n/translations/pt-BR.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 23859-23861
+apps/mobile/src/i18n/translations/es.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 23874-23876
+apps/web/src/i18n/translations/ja.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 12167,12178
+apps/web/src/i18n/translations/zh.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 11115,11126
+apps/mobile/src/i18n/translations/fr.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 23740-23742
+apps/mobile/src/i18n/translations/pl.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 29130-29132
+apps/mobile/src/i18n/translations/ja.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 20945-20947
+apps/web/src/i18n/translations/en.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 11557,11568
+apps/web/src/i18n/translations/ru.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 12786,12797
+apps/mobile/src/i18n/translations/de.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 23763-23765
+apps/mobile/src/i18n/translations/ko.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 21148-21150
+apps/mobile/src/i18n/translations/ru.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 29152-29154
+apps/mobile/src/i18n/translations/sv.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 23800-23802
+apps/web/src/i18n/translations/pt-BR.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 12049,12060
+apps/web/src/i18n/translations/ko.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 11331,11342
+apps/web/src/i18n/translations/sv.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 11831,11842
+apps/web/src/i18n/translations/es.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 12093,12104
+apps/mobile/src/i18n/translations/en.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 23828-23830
+apps/web/src/i18n/translations/fr.json
+  s_cfb58c6e5b2f75::t_c7a13cba6fb4a8 12150,12161
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "420b25da06faaf206ed4df15cf8522ddff7edcec",
+  "prompts": {},
+  "sessions": {
+    "s_cfb58c6e5b2f75": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bddd-e7cc-7102-aa3f-7db0a4fe089b",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
