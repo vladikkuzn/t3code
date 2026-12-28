@@ -1,0 +1,69 @@
+apps/mobile/src/i18n/translations/ja.json
+  s_d13875b8dbb323::t_7db457df876174 5682-5683
+apps/mobile/src/i18n/translations/en.json
+  s_d13875b8dbb323::t_7db457df876174 5146-5147
+apps/mobile/src/i18n/translations/pt-BR.json
+  s_d13875b8dbb323::t_7db457df876174 5592-5593
+apps/mobile/src/i18n/translations/fr.json
+  s_d13875b8dbb323::t_7db457df876174 5654-5655
+apps/web/src/i18n/translations/ko.json
+  s_d13875b8dbb323::t_7db457df876174 1866-1867
+apps/web/src/i18n/translations/pt-BR.json
+  s_d13875b8dbb323::t_7db457df876174 2482-2483
+apps/web/src/i18n/translations/sv.json
+  s_d13875b8dbb323::t_7db457df876174 2288-2289
+apps/web/src/i18n/translations/zh.json
+  s_d13875b8dbb323::t_7db457df876174 1663-1664
+apps/mobile/src/i18n/translations/zh.json
+  s_d13875b8dbb323::t_7db457df876174 4761-4762
+packages/shared/src/usageLimits.ts
+  s_d13875b8dbb323::t_7db457df876174 229,236-237,644
+packages/shared/src/usageLimitsCopy.ts
+  s_d13875b8dbb323::t_7db457df876174 26,42
+apps/web/src/i18n/translations/fr.json
+  s_d13875b8dbb323::t_7db457df876174 2544-2545
+apps/mobile/src/i18n/translations/ko.json
+  s_d13875b8dbb323::t_7db457df876174 4972-4973
+apps/mobile/src/i18n/translations/es.json
+  s_d13875b8dbb323::t_7db457df876174 5628-5629
+apps/web/src/i18n/translations/ru.json
+  s_d13875b8dbb323::t_7db457df876174 2738-2739
+packages/provider-cursor/src/server/usageLimits.test.ts
+  s_d13875b8dbb323::t_7db457df876174 114,116
+apps/web/src/i18n/translations/en.json
+  s_d13875b8dbb323::t_7db457df876174 2036-2037
+apps/web/src/i18n/translations/es.json
+  s_d13875b8dbb323::t_7db457df876174 2518-2519
+apps/web/src/i18n/translations/de.json
+  s_d13875b8dbb323::t_7db457df876174 2632-2633
+apps/web/src/i18n/translations/pl.json
+  s_d13875b8dbb323::t_7db457df876174 2948-2949
+apps/mobile/src/i18n/translations/de.json
+  s_d13875b8dbb323::t_7db457df876174 5770-5771
+apps/web/src/i18n/translations/ja.json
+  s_d13875b8dbb323::t_7db457df876174 2558-2559
+packages/provider-cursor/src/server/usageLimits.ts
+  s_d13875b8dbb323::t_7db457df876174 19,107
+apps/mobile/src/i18n/translations/ru.json
+  s_d13875b8dbb323::t_7db457df876174 5875-5876
+apps/mobile/src/i18n/translations/sv.json
+  s_d13875b8dbb323::t_7db457df876174 5398-5399
+apps/mobile/src/i18n/translations/pl.json
+  s_d13875b8dbb323::t_7db457df876174 6035-6036
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "63fe750b4b319741473ee3d217044a45ecdb3925",
+  "prompts": {},
+  "sessions": {
+    "s_d13875b8dbb323": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bdcb-bf49-7e11-ab08-b78a2b34bc98",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
