@@ -1,0 +1,49 @@
+apps/mobile/src/features/settings/scheduledTaskDraft.test.ts
+  s_706fdf823c49fd::t_d10eed13e0e29d 99-121
+apps/mobile/src/i18n/translations/es.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6430-6431,6446-6447,6449-6451,6466-6467
+apps/mobile/src/i18n/translations/ja.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6440-6441,6456-6457,6459-6461,6476-6477
+apps/mobile-nitro/src/features/settings/scheduledTaskForm.ts
+  s_706fdf823c49fd::t_d10eed13e0e29d 32-35,75,154-157
+apps/mobile/src/i18n/translations/ru.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6720-6721,6736-6737,6739-6741,6756-6757
+apps/mobile/src/i18n/translations/pt-BR.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6394-6395,6410-6411,6413-6415,6430-6431
+apps/mobile/src/i18n/translations/de.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6584-6585,6600-6601,6603-6605,6620-6621
+apps/mobile/src/i18n/translations/fr.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6458-6459,6474-6475,6477-6479,6494-6495
+apps/mobile/src/features/settings/scheduledTaskDraft.ts
+  s_706fdf823c49fd::t_d10eed13e0e29d 33-36,50-52,74-75,80-90,92,113-133,190-204,206-207,252-254
+apps/mobile-nitro/src/features/settings/scheduledTaskForm.test.ts
+  s_706fdf823c49fd::t_d10eed13e0e29d 12-23
+apps/mobile/src/i18n/translations/pl.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6889-6890,6905-6906,6908-6910,6925-6926
+apps/mobile/src/i18n/translations/sv.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6200-6201,6216-6217,6219-6221,6236-6237
+apps/mobile/src/i18n/translations/zh.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 5499-5500,5515-5516,5518-5520,5535-5536
+apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx
+  s_706fdf823c49fd::t_d10eed13e0e29d 102,155-168,789,796-838,856-857,895-905,1280,1309,1329,1334,1336,1345,1515-1586,1615-1616
+apps/mobile/src/i18n/translations/ko.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 5720-5721,5736-5737,5739-5741,5756-5757
+apps/mobile/src/i18n/translations/en.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 5948-5949,5964-5965,5967-5969,5984-5985
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b2f1bb656e3fe78463b08422c8257fbda13d12c3",
+  "prompts": {},
+  "sessions": {
+    "s_706fdf823c49fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c53c-0fe0-7422-a6cc-bc0f9ae79cda",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
