@@ -1,0 +1,21 @@
+apps/web/src/components/settings/scheduledTasksSettings.logic.test.ts
+  s_26060965a43737::t_ca71b200f5132e 169-183
+packages/client-runtime/src/scheduledTaskDraftRebase.ts
+  s_26060965a43737::t_e90ebdcde079b6 117-118,123-125
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d1fcd163749d2c794d04e8baf951cb9ca15a2bbf",
+  "prompts": {},
+  "sessions": {
+    "s_26060965a43737": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00ae05d8-0f23-4661-a1dd-5885d6fa98c3",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
