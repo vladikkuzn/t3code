@@ -1,0 +1,19 @@
+apps/server/src/provider/agentContextBudget.json
+  s_26060965a43737::t_585bbf5be93660 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "59386a809b227e3660b2a75b05ed8e10b2504104",
+  "prompts": {},
+  "sessions": {
+    "s_26060965a43737": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "00ae05d8-0f23-4661-a1dd-5885d6fa98c3",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
