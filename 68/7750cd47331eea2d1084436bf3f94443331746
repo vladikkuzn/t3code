@@ -1,0 +1,21 @@
+apps/server/src/scheduledTasks/ScheduledTaskService.ts
+  s_706fdf823c49fd::t_52222f8631f354 93,1720-1728,1821-1831
+apps/server/src/scheduledTasks/ScheduledTaskService.interval.test.ts
+  s_706fdf823c49fd::t_52222f8631f354 511-578
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "687750cd47331eea2d1084436bf3f94443331746",
+  "prompts": {},
+  "sessions": {
+    "s_706fdf823c49fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c53c-0fe0-7422-a6cc-bc0f9ae79cda",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}

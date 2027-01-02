@@ -1,0 +1,34 @@
+packages/contracts/src/scheduledTask.ts
+  s_706fdf823c49fd::t_dc972f264e084d 109,113,197,248
+  s_706fdf823c49fd::t_d9d1f1575fef0c 25
+  s_706fdf823c49fd::t_b353cedf8a9455 128,160,180,208,236
+packages/contracts/src/orchestratorMcp.ts
+  s_076c14049b7eca::t_14e17efbe37368 79
+  s_706fdf823c49fd::t_114b2277f5b449 1150
+  s_706fdf823c49fd::t_dc972f264e084d 1155,1160
+  s_076c14049b7eca::t_fb3dcfb428c062 85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "00de2d5fb57d48c48e4fced559a65bec11f79143",
+  "prompts": {},
+  "sessions": {
+    "s_076c14049b7eca": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c539-9784-7b33-a996-c707044e9170",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    },
+    "s_706fdf823c49fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c53c-0fe0-7422-a6cc-bc0f9ae79cda",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
