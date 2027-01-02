@@ -1,0 +1,25 @@
+packages/provider-cursor/src/server/usageLimits.test.ts
+  s_d13875b8dbb323::t_1ae522e5b72a15 43-51,57,62-122
+packages/provider-cursor/src/server/usageLimits.ts
+  s_d13875b8dbb323::t_1ae522e5b72a15 19-20,22-23,26,32-39,47-50,52,55-62,64,66,68-69,81-91,131
+packages/shared/src/usageLimits.test.ts
+  s_d13875b8dbb323::t_1ae522e5b72a15 171
+packages/shared/src/usageLimits.ts
+  s_d13875b8dbb323::t_1ae522e5b72a15 124-125,226-229
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "56ec98cf5b6dfbb6d51f66b4cdf9b8ca6405df93",
+  "prompts": {},
+  "sessions": {
+    "s_d13875b8dbb323": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2bdcb-bf49-7e11-ab08-b78a2b34bc98",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
