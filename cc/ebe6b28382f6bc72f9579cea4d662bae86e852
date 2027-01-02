@@ -1,0 +1,19 @@
+packages/contracts/src/orchestratorMcp.ts
+  s_076c14049b7eca::t_770413eef94b9b 85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ccebe6b28382f6bc72f9579cea4d662bae86e852",
+  "prompts": {},
+  "sessions": {
+    "s_076c14049b7eca": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c539-9784-7b33-a996-c707044e9170",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}

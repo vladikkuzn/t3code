@@ -1,0 +1,49 @@
+apps/mobile/src/features/settings/scheduledTaskDraft.test.ts
+  s_706fdf823c49fd::t_d10eed13e0e29d 99-121
+apps/mobile/src/i18n/translations/es.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6458-6459,6474-6475,6477-6479,6494-6495
+apps/mobile/src/i18n/translations/ja.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6468-6469,6484-6485,6487-6489,6504-6505
+apps/mobile-nitro/src/features/settings/scheduledTaskForm.ts
+  s_706fdf823c49fd::t_d10eed13e0e29d 32-35,75,154-157
+apps/mobile/src/i18n/translations/ru.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6759-6760,6775-6776,6778-6780,6795-6796
+apps/mobile/src/i18n/translations/pt-BR.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6422-6423,6438-6439,6441-6443,6458-6459
+apps/mobile/src/i18n/translations/de.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6612-6613,6628-6629,6631-6633,6648-6649
+apps/mobile/src/i18n/translations/fr.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6486-6487,6502-6503,6505-6507,6522-6523
+apps/mobile/src/features/settings/scheduledTaskDraft.ts
+  s_706fdf823c49fd::t_d10eed13e0e29d 33-36,50-52,74-75,80-90,92,113-133,190-204,206-207,252-254
+apps/mobile-nitro/src/features/settings/scheduledTaskForm.test.ts
+  s_706fdf823c49fd::t_d10eed13e0e29d 12-23
+apps/mobile/src/i18n/translations/pl.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6928-6929,6944-6945,6947-6949,6964-6965
+apps/mobile/src/i18n/translations/sv.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 6234-6235,6250-6251,6253-6255,6270-6271
+apps/mobile/src/i18n/translations/zh.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 5533-5534,5549-5550,5552-5554,5569-5570
+apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx
+  s_706fdf823c49fd::t_d10eed13e0e29d 102,155-168,786,793-820,822-828,830-835,853-854,892-902,1277,1306,1326,1331,1333,1342,1512-1583,1612-1613
+apps/mobile/src/i18n/translations/ko.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 5754-5755,5770-5771,5773-5775,5790-5791
+apps/mobile/src/i18n/translations/en.json
+  s_706fdf823c49fd::t_d10eed13e0e29d 5982-5983,5998-5999,6001-6003,6018-6019
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "185d6ad6f77286c42ebedc16c44891027027d05e",
+  "prompts": {},
+  "sessions": {
+    "s_706fdf823c49fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c53c-0fe0-7422-a6cc-bc0f9ae79cda",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}

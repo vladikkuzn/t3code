@@ -1,0 +1,45 @@
+apps/web/src/i18n/translations/pl.json
+  s_706fdf823c49fd::t_bd091735082f75 10529-10530,10605-10608,12020-12023,12034-12037
+apps/web/src/i18n/translations/de.json
+  s_706fdf823c49fd::t_bd091735082f75 10067-10068,10143-10146,11548-11551,11562-11565
+apps/web/src/i18n/translations/fr.json
+  s_706fdf823c49fd::t_bd091735082f75 9876-9877,9952-9955,11357-11360,11371-11374
+apps/web/src/i18n/translations/ja.json
+  s_706fdf823c49fd::t_bd091735082f75 9899-9900,9975-9978,11374-11377,11388-11391
+apps/web/src/components/settings/scheduledTasksSettings.logic.ts
+  s_706fdf823c49fd::t_bd091735082f75 52-57,75,78-92,94,156-159,195-199,215-225,347-356,378-379,381-382,394-396
+apps/web/src/i18n/translations/ko.json
+  s_706fdf823c49fd::t_bd091735082f75 9069-9070,9145-9148,10544-10547,10558-10561
+apps/web/src/components/settings/ScheduledTasksSettings.tsx
+  s_706fdf823c49fd::t_bd091735082f75 241-243,1722-1724,1784-1806,1928-1934,2611,2614-2718
+apps/web/src/i18n/translations/es.json
+  s_706fdf823c49fd::t_bd091735082f75 9820-9821,9896-9899,11294-11297,11308-11311
+apps/web/src/i18n/translations/sv.json
+  s_706fdf823c49fd::t_bd091735082f75 9567-9568,9643-9646,11044-11047,11058-11061
+apps/web/src/i18n/translations/zh.json
+  s_706fdf823c49fd::t_bd091735082f75 8866-8867,8942-8945,10328-10331,10342-10345
+apps/web/src/i18n/translations/en.json
+  s_706fdf823c49fd::t_bd091735082f75 9295-9296,9371-9374,10770-10773,10784-10787
+apps/web/src/components/settings/scheduledTasksSettings.logic.test.ts
+  s_706fdf823c49fd::t_bd091735082f75 21,282-326,328
+apps/web/src/i18n/translations/pt-BR.json
+  s_706fdf823c49fd::t_bd091735082f75 9781-9782,9857-9860,11256-11259,11270-11273
+apps/web/src/i18n/translations/ru.json
+  s_706fdf823c49fd::t_bd091735082f75 10436-10437,10512-10515,11946-11949,11960-11963
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3390243c7b097f783984b9355c05b39737eb01fb",
+  "prompts": {},
+  "sessions": {
+    "s_706fdf823c49fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c53c-0fe0-7422-a6cc-bc0f9ae79cda",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}

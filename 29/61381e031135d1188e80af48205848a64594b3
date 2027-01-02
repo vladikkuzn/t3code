@@ -1,0 +1,69 @@
+apps/web/src/components/settings/scheduledTasksSettings.logic.ts
+  s_706fdf823c49fd::t_18b58fd8304403 1-4,347-352
+  s_706fdf823c49fd::t_3f469dabba64ac 215-216,436
+apps/mobile/src/features/settings/SettingsScheduledTasksRouteScreen.tsx
+  s_706fdf823c49fd::t_3f469dabba64ac 1
+packages/client-runtime/src/scheduledTaskDraftRebase.ts
+  s_706fdf823c49fd::t_3f469dabba64ac 178-180,234
+apps/mobile-nitro/src/features/settings/ScheduledTasksScreen.tsx
+  s_706fdf823c49fd::t_01a48c99a55bf2 1307-1311
+  s_706fdf823c49fd::t_5e7fa5b32a00fc 14-17,671-681,813-853,1176-1177,1258-1277,1282-1305
+  s_706fdf823c49fd::t_24ac008c5c52c2 601,682-683,812,854,1223,1257,1278-1281,1306,1312-1313
+apps/mobile-nitro/src/features/settings/scheduledTaskForm.test.ts
+  s_706fdf823c49fd::t_5e7fa5b32a00fc 13-31
+  s_706fdf823c49fd::t_50818c338659e1 12,32-33
+apps/server/src/scheduledTasks/Schedule.ts
+  s_706fdf823c49fd::t_5e7fa5b32a00fc 99-103
+apps/mobile-nitro/src/features/settings/scheduledTaskForm.ts
+  s_706fdf823c49fd::t_78af01063e9c12 12
+  s_706fdf823c49fd::t_3f469dabba64ac 35-37,51-53,80-82,165,249-252,256-258,262
+  s_706fdf823c49fd::t_18b58fd8304403 166-171
+  s_706fdf823c49fd::t_5e7fa5b32a00fc 11,13-14,83-85,253-255,259-261
+apps/mobile/src/i18n/translations/en.json
+  s_706fdf823c49fd::t_e50c4df860400a 6004
+apps/mobile-nitro/src/features/settings/scheduledTaskDraft.ts
+  s_706fdf823c49fd::t_3f469dabba64ac 121-123
+apps/mobile/src/features/settings/scheduledTaskDraft.ts
+  s_706fdf823c49fd::t_18b58fd8304403 1,181-186
+apps/mobile-nitro/src/features/settings/scheduledTaskDraft.test.ts
+  s_706fdf823c49fd::t_f799f9b1c03db4 162-191
+packages/client-runtime/src/scheduledTaskTimeZone.ts
+  s_706fdf823c49fd::t_3f469dabba64ac 55-65
+  s_706fdf823c49fd::t_18b58fd8304403 66-76
+apps/mobile/src/i18n/translations/de.json
+  s_706fdf823c49fd::t_fe5f669deba3f5 6634
+apps/mobile/src/i18n/translations/es.json
+  s_706fdf823c49fd::t_39778d7acbb480 6480
+apps/mobile/src/i18n/translations/fr.json
+  s_706fdf823c49fd::t_62e62ec70830c3 6508
+apps/mobile/src/i18n/translations/ja.json
+  s_706fdf823c49fd::t_7769f16cfb77db 6490
+apps/mobile/src/i18n/translations/ko.json
+  s_706fdf823c49fd::t_eec85cf19db7fb 5776
+apps/mobile/src/i18n/translations/pl.json
+  s_706fdf823c49fd::t_4744f21f8bff59 6950
+apps/mobile/src/i18n/translations/pt-BR.json
+  s_706fdf823c49fd::t_210512a1eb1e5a 6444
+apps/mobile/src/i18n/translations/ru.json
+  s_706fdf823c49fd::t_5afd94dbf801f2 6781
+apps/mobile/src/i18n/translations/sv.json
+  s_706fdf823c49fd::t_49f276bd147eec 6256
+apps/mobile/src/i18n/translations/zh.json
+  s_706fdf823c49fd::t_1dd3784f0b7f97 5555
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2961381e031135d1188e80af48205848a64594b3",
+  "prompts": {},
+  "sessions": {
+    "s_706fdf823c49fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c53c-0fe0-7422-a6cc-bc0f9ae79cda",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}

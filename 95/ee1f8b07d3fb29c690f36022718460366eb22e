@@ -1,0 +1,35 @@
+apps/server/src/orchestration-v2/Orchestrator.ts
+  s_706fdf823c49fd::t_f1bcafaf856150 190,192,2285,3521-3531,3534-3535,25026
+apps/server/stories/QueueAndHolds.story.ts
+  s_706fdf823c49fd::t_f1bcafaf856150 2,5,15-16,660-711,715
+apps/server/testkit/story/Story.ts
+  s_706fdf823c49fd::t_f1bcafaf856150 31
+apps/server/testkit/story/Report.ts
+  s_706fdf823c49fd::t_f1bcafaf856150 67-68
+apps/server/testkit/story/ThreadCommands.ts
+  s_706fdf823c49fd::t_f1bcafaf856150 124-125,146
+apps/server/testkit/story/Step.ts
+  s_706fdf823c49fd::t_f1bcafaf856150 8-9,79-83,198-202
+apps/server/src/scheduledTasks/ScheduledOccurrence.ts
+  s_706fdf823c49fd::t_f1bcafaf856150 1-53
+apps/server/src/scheduledTasks/ScheduledTaskService.ts
+  s_706fdf823c49fd::t_f1bcafaf856150 99
+apps/server/testkit/story/Runner.ts
+  s_706fdf823c49fd::t_f1bcafaf856150 9,22,47-50,501-529
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "95ee1f8b07d3fb29c690f36022718460366eb22e",
+  "prompts": {},
+  "sessions": {
+    "s_706fdf823c49fd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c53c-0fe0-7422-a6cc-bc0f9ae79cda",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "vladikkuzn <vladikkuzn1@gmail.com>"
+    }
+  }
+}
